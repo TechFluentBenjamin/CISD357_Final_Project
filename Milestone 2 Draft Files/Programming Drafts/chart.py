@@ -1,3 +1,6 @@
+# Chart developed by Tristen Garcia
+# Included header information by Benjamin Hays
+
 # =====================================
 # birthmonth rbi chart
 # =====================================
