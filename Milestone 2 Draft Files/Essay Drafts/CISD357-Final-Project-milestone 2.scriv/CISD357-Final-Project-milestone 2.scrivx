@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ScrivenerProject Identifier="B2EFF715-B878-4294-9FEB-BAF60FB57E7D" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="MacBook-Pro" Author="" Modified="2026-11-23 12:21:25 -0800" ModID="6DE32DB7-D766-4B91-B932-10E73FDDC6B7">
+<ScrivenerProject Identifier="B2EFF715-B878-4294-9FEB-BAF60FB57E7D" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="MacBook-Pro" Author="" Modified="2026-11-28 14:22:37 -0800" ModID="B42BDCD5-30E4-4BE7-8BE1-9AD3FB6E4841">
     <Binder>
         <BinderItem UUID="62FE5B5B-966F-42D3-8EEF-90B64069337C" Type="Text" Created="2026-11-04 16:11:16 -0800" Modified="2026-11-04 16:11:16 -0800">
             <Title>About</Title>
@@ -34,59 +34,68 @@
                         <TextSelection>134,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="A3FED7FF-E567-49C0-9C49-D2CBCBB79366" Type="Text" Created="2026-11-04 16:11:16 -0800" Modified="2026-11-23 12:20:14 -0800">
+                <BinderItem UUID="A3FED7FF-E567-49C0-9C49-D2CBCBB79366" Type="Text" Created="2026-11-04 16:11:16 -0800" Modified="2026-11-28 13:26:11 -0800">
                     <Title>Section 1: Team Identification and Project Metadata </Title>
                     <MetaData>
                         <SectionType>A883104D-1816-433D-B90A-4BD2C6D77E24</SectionType>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>417,0</TextSelection>
+                        <TextSelection>259,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC" Type="Text" Created="2026-11-04 16:24:22 -0800" Modified="2026-11-23 12:20:25 -0800">
+                <BinderItem UUID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC" Type="Text" Created="2026-11-04 16:24:22 -0800" Modified="2026-11-28 13:26:29 -0800">
                     <Title>Section 2: Raw Data Audit &amp; Quality Assessment </Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>785,10</TextSelection>
+                        <TextSelection>887,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="C8EE119C-C799-4034-A07A-51D018D31E02" Type="Text" Created="2026-11-04 16:43:28 -0800" Modified="2026-11-23 12:20:39 -0800">
+                <BinderItem UUID="C8EE119C-C799-4034-A07A-51D018D31E02" Type="Text" Created="2026-11-04 16:43:28 -0800" Modified="2026-11-28 13:26:43 -0800">
                     <Title>Section 3: Data Cleaning Pipeline &amp; Transformation Logic</Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>581,0</TextSelection>
+                        <TextSelection>557,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="230D4C0A-4139-46B5-9F1C-5384BD0F03A7" Type="Text" Created="2026-11-04 16:45:20 -0800" Modified="2026-11-23 12:20:48 -0800">
+                <BinderItem UUID="230D4C0A-4139-46B5-9F1C-5384BD0F03A7" Type="Text" Created="2026-11-04 16:45:20 -0800" Modified="2026-11-28 13:27:32 -0800">
                     <Title>Section 4: Descriptive Analytics &amp; Summary Metrics</Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>938,0</TextSelection>
+                        <TextSelection>1004,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="B78095E0-C090-4643-B128-37E56514F286" Type="Text" Created="2026-11-04 17:13:10 -0800" Modified="2026-11-23 12:20:55 -0800">
+                <BinderItem UUID="B78095E0-C090-4643-B128-37E56514F286" Type="Text" Created="2026-11-04 17:13:10 -0800" Modified="2026-11-28 14:22:37 -0800">
                     <Title>Section 5: Exploratory Data Visualizations</Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>761,0</TextSelection>
+                        <TextSelection>881,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="0C26E4F7-8423-45FD-89D3-238135DF35EC" Type="Text" Created="2026-11-04 17:20:02 -0800" Modified="2026-11-23 12:21:13 -0800">
+                <BinderItem UUID="0C26E4F7-8423-45FD-89D3-238135DF35EC" Type="Text" Created="2026-11-04 17:20:02 -0800" Modified="2026-11-28 13:32:55 -0800">
                     <Title>Section 6: Progression &amp; Research Question Alignment</Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
                     <TextSettings>
-                        <TextSelection>707,0</TextSelection>
+                        <TextSelection>953,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="CA487327-DD46-438E-9848-F45259FA3271" Type="Text" Created="2026-11-28 13:24:58 -0800" Modified="2026-11-28 14:17:22 -0800">
+                    <Title>Section 7. Challenges Encountered and Next Steps</Title>
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>2276,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
             </Children>
@@ -545,12 +554,12 @@
     </StatusSettings>
     <ProjectTargets Notify="No">
         <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="Yes" Deadline="2011-07-07 04:27:17 -0700" IgnoreDeadline="Yes">0</DraftTarget>
-        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-24 00:00:00 -0800" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
-        <PreviousSession Words="8" Characters="59" Date="2026-11-23 12:20:01 -0800"/>
+        <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-11-29 00:00:00 -0800" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
+        <PreviousSession Words="461" Characters="2775" Date="2026-11-28 14:22:28 -0800"/>
     </ProjectTargets>
-    <RecentWritingHistory Date="2026-11-23 00:00:00 -0800">
-        <DraftWordCount>8</DraftWordCount>
-        <DraftCharCount>59</DraftCharCount>
+    <RecentWritingHistory Date="2026-11-28 00:00:00 -0800">
+        <DraftWordCount>461</DraftWordCount>
+        <DraftCharCount>2775</DraftCharCount>
         <OtherWordCount>0</OtherWordCount>
         <OtherCharCount>0</OtherCharCount>
     </RecentWritingHistory>

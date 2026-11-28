@@ -17,7 +17,7 @@ Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss dis
         </Document>
         <Document ID="B78095E0-C090-4643-B128-37E56514F286">
             <Title>Section 5: Exploratory Data Visualizations</Title>
-            <Text>Using the data, three graphs were developed to align with assignment requirements. Figure 1 is a scatter diagram showing salary to the player’s RBI, with the design developed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 2 is a bar chart showing the RBIs on the Y axis with the player’s birth months on the X axis. This was designed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 3 is [insert information here], designed and coded by Tristen Garcia with verbal assistance by Benjamin Hays. Details about the graphs and their meaning can be found in the file “report.md”, written and coded by Benjamin Hays with verbal assistance and revision by Tristen Garcia, located within the Python code folder.
+            <Text>Using the data, three graphs were developed to align with assignment requirements. Figure 1 is a scatter diagram showing salary to the player’s RBI, with the design developed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 2 is a bar chart showing the RBIs on the Y axis with the player’s birth months on the X axis. This was designed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 3 is the average yearly salary of all baseball players from 1984 to 2024, in 2026 dollars, to show trends and increases in the average salary. This was designed and coded by Tristen Garcia with verbal assistance by Benjamin Hays. Details about the graphs and their meaning can be found in the file “report.md”, written and coded by Benjamin Hays with verbal assistance and revision by Tristen Garcia, located within the Python code folder.
 </Text>
         </Document>
         <Document ID="56216B66-EF47-4A40-BD7D-84DA82D422E7">
@@ -31,8 +31,8 @@ Hypothesis 3 (H3): The team believes there is a weak correlation between RBIs an
         </Document>
         <Document ID="0C26E4F7-8423-45FD-89D3-238135DF35EC">
             <Title>Section 6: Progression &amp; Research Question Alignment</Title>
-            <Text>A second milestone is an opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data? Per requirements, a table was expected to be completed. This was completed by Benjamin Hays, with verbal input from Tristen Garcia. See Table 6.1, below
-Additionally, “main.py’ was developed and maintained by Benjamin Hays to provide interactions with the various scripts. Another script, “remove.py” was crudely developed by Benjamin Hays to remove any created files as part of the testing process, allowing the folder to quickly be “reset” to a default state. Additionally, Benjamin Hays formatted and standardized the tables within this document, but the content of the tables is the responsibility of the stated parties.
+            <Text>A second milestone is an opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data? Per requirements, a table was expected to be completed. This was completed by Benjamin Hays, with verbal input from Tristen Garcia. See Table 6.1, below.
+Additionally, “main.py’ was developed and maintained by Benjamin Hays to provide interactions with the various scripts. Another script, “remove.py” was crudely developed by Benjamin Hays to remove any created files as part of the testing process, allowing the folder to quickly be “reset” to a default state. Additionally, Benjamin Hays formatted and standardized the tables within this document, but the content of the tables is the responsibility of the stated parties. Section 7, Challenges Encountered and Next Steps, was written by Benjamin Hays with input from Tristen Garcia.
 </Text>
         </Document>
         <Document ID="53B66ED7-763F-4A3C-BF24-AC4BC6544911">
@@ -442,6 +442,7 @@ Delete the “Author Note” and following text if you do not need it.</Notes>
         <Document ID="A3FED7FF-E567-49C0-9C49-D2CBCBB79366">
             <Title>Section 1: Team Identification and Project Metadata </Title>
             <Text>Tristen Garcia and Benjamin Hays investigated MLB historical statistics using Python to identify data correlations due to the economic impact of MLB on the United States economy. Milestone tasks were agreed upon by each team member, as identified on Table 1:
+
 [insert table 1 here]
 Each team member was responsible for completing the tasks, but could seek assistance based on the agreement established in Milestone 1.
 </Text>
@@ -546,12 +547,14 @@ Total Base Score
         <Document ID="230D4C0A-4139-46B5-9F1C-5384BD0F03A7">
             <Title>Section 4: Descriptive Analytics &amp; Summary Metrics</Title>
             <Text>One the data was cleaned; code was written to analyze the data. Basic data analysis was performed to confirm the research questions could be answered with the data acquired, and for data to be grouped allowing the analysis process to be developed as restrictions are known. 
-Statistics were generated on the cleaned .CSV file for the attributes, counts, mean, median, standard deviation, min/max, and the first and third quartile of the .CSV file, as relevant. This was performed by using a script developed by Tristen Garcia, called “summarystats.py”, with Table 4.1 completed by Tristen Garcia.
-[insert table 4.1]
- 
+Statistics were generated on the cleaned .CSV file for the attributes, counts, mean, median, standard deviation, min/max, and the first and third quartile of the .CSV file, as relevant. This was performed by using a script developed by Benjamin Hays, called “summarystats.py”, with Table 4.1 completed by Benjamin Hays. The file was saved in a CSV file called “analysis_summary.csv”. 
+
+[insert table 4.1 here]
+
 The next step is to group the data. This grouping was performed to categorize the data and to identify cutoffs or incomplete data to help plan how analysts should proceed. This data grouping script was developed by Benjamin Hays called “grouping.py”, and Table 4.2 completed by Benjamin Hays.
- 
-[insert tables 4.2 here]
+
+[insert table 4.2 here]
+
 </Text>
         </Document>
         <Document ID="C204EF16-57ED-4B83-A3D9-5EFC9B7FB0BD">
@@ -564,6 +567,7 @@ The next step is to group the data. This grouping was performed to categorize th
         <Document ID="C8EE119C-C799-4034-A07A-51D018D31E02">
             <Title>Section 3: Data Cleaning Pipeline &amp; Transformation Logic</Title>
             <Text>Data cleaning is the next step in the data wrangling process. A data cleaning pipeline process was designed and implemented to remove information not required for analysis, to remove duplicate columns, to change the column headers to align with data analysis standards, and to confirm the format of the information within the .CSV files. The data cleaning pipeline was developed by Benjamin Hays, and the program, “clean.py”, was written and developed by Benjamin Hays based off the Lab 12 assignment in this class. See Table 3.1 for detailed information. 
+
 [Insert Table 3.1 here]
 </Text>
         </Document>
@@ -781,6 +785,21 @@ Sernag vo velar, arul re rintax ma su, la ux harle jince tharn morvit yiphras xu
 {Due Date}</Text>
             <Notes>The &lt;$PROJECTTITLE&gt; and &lt;$fullname&gt; tags get replaced with metadata information you can set when compiling. The other text should be edited here with the details for your paper.</Notes>
         </Document>
+        <Document ID="CA487327-DD46-438E-9848-F45259FA3271">
+            <Title>Section 7. Challenges Encountered and Next Steps</Title>
+            <Text>This milestone was challenging, and both Tristen Garcia and Benjamin Hays pushed themselves to complete the assignment on time and within requirements. Both team members learned and grow as a result of this project. What did they learn, and what are the next steps for Milestone 3?
+Benjamin Hays is familiar with Python given his dual Masters degrees in Project Management and Information Technology Management. However, he took a 10 year long career break due to a family medical problem. Not only did his knowledge become rusty, but Python and the related tools, changed. This includes referencing the pandas and Matplotlibs website as refreshers, to discuss mathematical concepts in person with the Sacramento City College West Campus math tutor, and reviewing other’s code on GitHub. 
+Tristen Garcia is [insert information here]
+The authors realize the assignment is not complete, and further analysis must be done. As discussed prior, the p-value and R Square was not calculated for the second question. Changing the charting script so it calculates the p-value and R square would provide more statistical robustness to the analysis. Second, we expect to receive feedback from the professor, with directions on how to make the scripts more robust. This feedback will be incorporated in the third milestone report. 
+For coding and statistics, additional analysis can be performed. For the first question, there may be outliers in the data, which once removed will strengthen the original hypothesis. Another approach is to segment the data, for example, RBI to salary for all players may not be true, but RBI to players who play shortstop may be true. Potentially a LOESS curve may show a non-linear pattern.
+Likewise, the second question can be analyzed further. Like the first question, outliers can be removed, it is possible that one extremely good player was born in a month, resulting in all the players being born in that month being viewed as “good”. This can be fixed by taking the average RBI per month. Another example is to limit the playing years of the player; a player that played for one year may not be very good, so a minimum year cutoff should be identified. 
+For the charts, one potential solution is to use a box plot with whiskers showing averages and extremes. This chart displays the medium, the 25/75 percentile, the extremes on the line, and outliers as dots. This would quickly show the outliers, the percentile, and the medium to the reader.
+</Text>
+        </Document>
+        <Document ID="308E0111-D80D-4BD8-BA77-06C7114E25D5">
+            <Title>Data Quality Anomalies Matrix</Title>
+            <Text>[Inset the Quality Anomalies Matrix, identified here]</Text>
+        </Document>
         <Document ID="059ADCAD-9DB3-40F4-9685-9E4FC789D620">
             <Title>Title Page</Title>
             <Text>Quantified Analysis of Past Major League Baseball Data: An Exploration of Data in Python
@@ -802,10 +821,6 @@ Target Research Question: [Research question here]
 Plot Type: [Plot type here]
 [insert figure]
 Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss distribution shape, skewness, spread, or notable outlier peaks observed in the chart.] </Text>
-        </Document>
-        <Document ID="308E0111-D80D-4BD8-BA77-06C7114E25D5">
-            <Title>Data Quality Anomalies Matrix</Title>
-            <Text>[Inset the Quality Anomalies Matrix, identified here]</Text>
         </Document>
     </Documents>
 </SearchIndexes>

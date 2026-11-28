@@ -227,6 +227,11 @@
 			<key>Row</key>
 			<integer>-1</integer>
 		</dict>
+		<key>CA487327-DD46-438E-9848-F45259FA3271</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
 		<key>D3787E39-8556-4907-8040-34A5BE47A7BC</key>
 		<dict>
 			<key>Row</key>
@@ -456,7 +461,7 @@
 	<key>supportingDocumentEditor.interCardSpacing</key>
 	<real>30</real>
 	<key>supportingDocumentEditor.scrollRect</key>
-	<string>{{-173, 253.5}, {966, 371}}</string>
+	<string>{{-173, 61}, {966, 371}}</string>
 	<key>supportingDocumentEditor.selectedItemIDs</key>
 	<array/>
 	<key>supportingDocumentEditor.selectedItemUUIDs</key>
