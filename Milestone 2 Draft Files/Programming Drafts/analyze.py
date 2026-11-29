@@ -1,16 +1,17 @@
-# Analyze script 
+# Analyze script
 # Code by Tristen Garcia
 # Uploaded by Benjamin Hays
-# Direct copy from sent script from Discord 
+# Direct copy from sent script from Discord
 # Edited comments for readabilty
+# PEP-8 compliant by Benjamin Hays/ BlackMagic Formatter.
 # November 20, 2026
 
 import pandas as pd
 from pathlib import Path
 
-############### 
+###############
 # Battting
-############### 
+###############
 
 script_folder = Path(__file__).resolve().parent
 csv_file = script_folder / "batting.csv"

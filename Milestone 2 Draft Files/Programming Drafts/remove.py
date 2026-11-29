@@ -3,6 +3,7 @@
 # November 19, 2026
 
 # quick and dirty script to remove files created by the script
+# Not required for the assignment, can be deleted as needed. 
 
 import os
 

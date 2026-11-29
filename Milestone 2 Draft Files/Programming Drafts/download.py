@@ -10,35 +10,40 @@ import urllib.request
 #############
 # Download batting information
 #############
+def download_data():
 
-print("Downlaoding batting information")
+    print("Downlaoding batting information")
 
-url = "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/refs/heads/main/moneyballdatabase/Batting.csv"
-filename1 = "batting.csv"
+    url = "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/refs/heads/main/moneyballdatabase/Batting.csv"
+    filename1 = "batting.csv"
 
-urllib.request.urlretrieve(url, filename1)
+    urllib.request.urlretrieve(url, filename1)
 
-print("Download batting complet!")
+    print("Download batting complet!")
 
-#############
-# Download salary information
-#############
+    #############
+    # Download salary information
+    #############
 
-print("Downloading salary information")
-url = "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/main/moneyballdatabase/Salaries.csv"
-filename2 = "salary.csv"
+    print("Downloading salary information")
+    url = "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/main/moneyballdatabase/Salaries.csv"
+    filename2 = "salary.csv"
 
-urllib.request.urlretrieve(url, filename2)
+    urllib.request.urlretrieve(url, filename2)
 
-print("Download salary complete!")
+    print("Download salary complete!")
 
-#############
-# Download people information
-#############
+    #############
+    # Download people information
+    #############
 
-print("Downlaoding People information")
+    print("Downlaoding People information")
 
-url = "https://raw.githubusercontent.com/SeanG347/LahmanBaseballDatabase/refs/heads/main/People.csv"
+    url = "https://raw.githubusercontent.com/SeanG347/LahmanBaseballDatabase/refs/heads/main/People.csv"
 
-filename3 = "people.csv"
-urllib.request.urlretrieve(url, filename3)
+    filename3 = "people.csv"
+    urllib.request.urlretrieve(url, filename3)
+
+
+if __name__ == "__main__":
+    download_data()
