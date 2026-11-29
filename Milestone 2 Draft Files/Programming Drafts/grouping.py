@@ -1,3 +1,6 @@
+####To add: confrim file exist, using try/except statement ###
+
+
 # Grouping script by Benjamin Hays
 # Analyzes Basketball players, batting data, and salary data.
 # W0018940
@@ -73,6 +76,7 @@ def grouping_data():
     # ==========================================
     # PART 2: BATTING DATA ANALYSIS
     # ==========================================
+def batting_data():
     print("\n--- PART 2: BATTING DATA ---")
 
     # input the CSV file containing batting data
@@ -129,6 +133,7 @@ def grouping_data():
     # ==========================================
     # PART 3: SALARY DATA ANALYSIS
     # ==========================================
+def salary_analysis():
     print("\n--- PART 3: SALARY DATA ---")
 
     # input Raw URL for the CSV file containing salary data
@@ -179,3 +184,5 @@ def grouping_data():
 
 if __name__ == "__main__":
     grouping_data()
+    batting_data()
+    salary_analysis()
