@@ -2,8 +2,6 @@
 # W0018940
 # CISP 357 - Introduction to Data Science
 # Code to clean the csv files for missing information and specific column removal.
-# Added values for infaltion adjusted
-# November 19, 2026
 
 import os
 import pandas as pd
@@ -29,7 +27,9 @@ def remove_incomplete_rows(df):
     return df_cleaned
 
 
-def clean_csv_headers(file_path, columns_to_drop=None, drop_if_column_blank=None):
+def clean_csv_headers(
+    file_path, columns_to_drop=None, drop_if_column_blank=None, numeric_columns=None
+):
     #    Converts headers to lowercase/underscores, removes specific columns, handles conditional row removal, and drops rows with missing values.
     try:
         # Load the original CSV file into a pandas DataFrame
@@ -76,6 +76,17 @@ def clean_csv_headers(file_path, columns_to_drop=None, drop_if_column_blank=None
             print(f"  -> Warning: Columns not found and skipped: {missing_cols}")
 
         df = df.drop(columns=existing_cols_to_drop)
+
+    # Validate and convert numeric columns BEFORE dropping incomplete rows
+    if numeric_columns:
+        for col in numeric_columns:
+            target_col = normalize_col_name(col)
+            if target_col in df.columns:
+                df[target_col] = pd.to_numeric(df[target_col], errors="coerce")
+            else:
+                print(
+                    f"  -> Warning: Numeric column '{target_col}' not found in '{file_path}'."
+                )
 
     # Rows with NaN, removed!
     df = remove_incomplete_rows(df)
@@ -133,11 +144,6 @@ def calculate_inflationary_salary(file_path):
         df[target_salary_col] = df[target_salary_col].astype("Int64")
         df["salary_2026"] = df["salary_2026"].astype("Int64")
 
-        # adds a comma and dollar sign to currency for readabliltity.
-        df["salary_2026"] = df["salary_2026"].apply(
-            lambda x: f"${int(x):,}" if pd.notna(x) else ""
-        )
-
         # Drop the temporary multiplier column
         df = df.drop(columns=["multiplier"])
 
@@ -175,7 +181,8 @@ if __name__ == "__main__":
                 "sh",
                 "sf",
                 "gidp",
-            ]
+            ],
+            "numeric": ["yearid", "rbi"],
         },
         "people.csv": {
             "drop": [
@@ -199,8 +206,12 @@ if __name__ == "__main__":
                 "retroid",
             ],
             "blank_check": "finalgame",
+            "numeric": ["birthmonth"],
         },
-        "salary.csv": {"drop": ["teamid", "lgid"]},
+        "salary.csv": {
+            "drop": ["teamid", "lgid"],
+            "numeric": ["yearid", "salary"],
+        },
     }
 
     print("Starting CSV sanitization and column removal...\n")
@@ -217,6 +228,7 @@ if __name__ == "__main__":
             file,
             columns_to_drop=config.get("drop"),
             drop_if_column_blank=config.get("blank_check"),
+            numeric_columns=config.get("numeric"),
         )
 
     print("Starting inflation adjustments...\n")
