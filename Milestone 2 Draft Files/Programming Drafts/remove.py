@@ -3,7 +3,7 @@
 # November 19, 2026
 
 # quick and dirty script to remove files created by the script
-# Not required for the assignment, can be deleted as needed. 
+# Not required for the assignment, can be deleted as needed.
 
 import os
 
@@ -17,6 +17,6 @@ os.remove("analysis_summary.csv")
 
 # To Be Developed by Tristen Garcia
 
-# os.remove("chart1.png")
-# os.remove("chart2.png")
-# os.remove("chart3.png")
+os.remove("baseball_average_salary.png")
+os.remove("birthmonth_rbi_chart.png")
+os.remove("sheet2_scatter_plot.png")

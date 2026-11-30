@@ -3,7 +3,7 @@
 # Uploaded by Benjamin Hays
 # Direct copy from sent script from Discord
 # Edited comments for readabilty
-# PEP-8 compliant by Benjamin Hays/ BlackMagic Formatter.
+# PEP-8 compliant by Benjamin Hays/ Black Formatter.
 # November 20, 2026
 
 import pandas as pd

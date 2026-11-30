@@ -146,6 +146,7 @@ def salary_analysis():
     print("\nYearly Entry Counts:")
     print(year_counts_s.to_string())
 
+
 if __name__ == "__main__":
     if verify_files():
         grouping_data()
