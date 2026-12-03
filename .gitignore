@@ -10,3 +10,6 @@
 !*.zip
 !*.scriv
 
+
+#Added .DS_Store
+.DS_Store
