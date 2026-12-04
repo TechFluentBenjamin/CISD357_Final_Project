@@ -14,10 +14,6 @@
 #Added .DS_Store
 .DS_Store
 
-#added working files to not be uploaded while keeping the folders.
-Milestone 3 Draft Files/Programming Drafts/data/processed/*
-Milestone 3 Draft Files/Programming Drafts/data/raw/*
-
 #folders to not upload
 __pycache__/
 temp-to-delete-before-submittal/
