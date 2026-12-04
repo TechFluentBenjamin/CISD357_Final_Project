@@ -28,3 +28,7 @@ Milestone 3 Draft Files/Programming Drafts/data/raw/*
 # BUT, do not ignore the .gitkeep file itself
 !Milestone 3 Draft Files/Programming Drafts/data/processed/.gitkeep
 !Milestone 3 Draft Files/Programming Drafts/data/raw/.gitkeep
+
+
+# OR the inflation data!
+!Milestone 3 Draft Files/Programming Drafts/data/processed/inflation_rate.csv
