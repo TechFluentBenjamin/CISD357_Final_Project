@@ -89,8 +89,8 @@ if __name__ == "__main__":
             if not verify_csv_content(filepath):
                 all_downloads_successful = False
         else:
-            all_downloads_successful = False   
-   
+            all_downloads_successful = False
+
     # Final report
     print("\n" + "=" * 30)
     if all_downloads_successful:
@@ -100,4 +100,3 @@ if __name__ == "__main__":
         print("FAILURE: One or more files failed to download or verify correctly.")
         print("Please check your internet connection or the source URLs.")
     print("=" * 30)
-  

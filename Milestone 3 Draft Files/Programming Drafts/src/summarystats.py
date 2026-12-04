@@ -11,17 +11,23 @@ import subprocess
 import pandas as pd
 
 
+def get_processed_dir():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(script_dir)
+    return os.path.join(project_root, "data", "processed")
+
+
 # Performs analysis on the two files
-def analyze_csv_files(file_list, auto_open=True):
+def analyze_csv_files(file_list, processed_dir, auto_open=True):
     all_summaries = []
 
-    # Loop to read the files in the file_list
     for file_name in file_list:
-        if not os.path.exists(file_name):
-            print(f"Warning: {file_name} not found. Skipping.")
+        file_path = os.path.join(processed_dir, file_name)
+        if not os.path.exists(file_path):
+            print(f"Warning: {file_path} not found. Skipping.")
             continue
 
-        df = pd.read_csv(file_name)
+        df = pd.read_csv(file_path)
         df.columns = df.columns.str.strip()
 
         # Exclude yearID. Not case sensitive. YearID does not need to be analyzed.
@@ -33,6 +39,9 @@ def analyze_csv_files(file_list, auto_open=True):
         summary.index.name = "Attribute Name"
         summary["Source File"] = file_name
         all_summaries.append(summary)
+
+    if not all_summaries:
+        return pd.DataFrame(), None
 
     final_report = pd.concat(all_summaries, axis=0)
 
@@ -50,7 +59,15 @@ def analyze_csv_files(file_list, auto_open=True):
         }
     )
 
-    # The filter. I want $ signs for salary, none for rbi.
+    # Compute IQR while 75th and 25th Percentile are still numeric
+    final_report["IQR"] = (
+        final_report["75th Percentile"] - final_report["25th Percentile"]
+    )
+
+    iqr_series = final_report.pop("IQR")
+    source_col_index = final_report.columns.get_loc("Source File")
+    final_report.insert(source_col_index, "IQR", iqr_series)
+
     final_report["Valid Count"] = final_report["Valid Count"].astype(int)
     float_cols = [
         "Mean",
@@ -58,13 +75,13 @@ def analyze_csv_files(file_list, auto_open=True):
         "Median",
         "25th Percentile",
         "75th Percentile",
+        "IQR",
         "Max",
         "Std Deviation",
     ]
 
     final_report[float_cols] = final_report[float_cols].astype(object)
 
-    # And now we get into the loop that applies the dollar signs (and the commas)
     def format_row(row):
         is_salary = "salary" in str(row["Source File"]).lower()
         for col in float_cols:
@@ -76,13 +93,38 @@ def analyze_csv_files(file_list, auto_open=True):
     final_report = final_report.apply(format_row, axis=1)
     final_report = final_report.sort_values(by=["Source File", "Attribute Name"])
 
-    output_filename = "analysis_summary.csv"
+    output_filename = os.path.join(processed_dir, "analysis_summary.csv")
     final_report.to_csv(output_filename, index=True)
 
     if auto_open:
         open_file(output_filename)
 
     return final_report, output_filename
+
+
+def find_iqr_outliers(df, column):
+    series = pd.to_numeric(df[column], errors="coerce").dropna()
+    q1 = series.quantile(0.25)
+    q3 = series.quantile(0.75)
+    iqr = q3 - q1
+
+    lower_bound = q1 - 1.5 * iqr
+    upper_bound = q3 + 1.5 * iqr
+
+    outliers = df.loc[
+        (pd.to_numeric(df[column], errors="coerce") < lower_bound)
+        | (pd.to_numeric(df[column], errors="coerce") > upper_bound)
+    ]
+
+    return {
+        "q1": q1,
+        "q3": q3,
+        "iqr": iqr,
+        "lower_bound": lower_bound,
+        "upper_bound": upper_bound,
+        "count": len(outliers),
+        "rows": outliers,
+    }
 
 
 # Let's automatically open the file as well.
@@ -106,9 +148,12 @@ def open_file(filepath):
 # main
 if __name__ == "__main__":
     target_files = ["batting_clean.csv", "salary_adjusted.csv"]
-    print("Starting analysis... (Strictly excluding yearID)...\n")
+    processed_dir = get_processed_dir()
+    print(f"Starting analysis from '{processed_dir}' (excluding yearID)...\n")
 
-    report, output_file = analyze_csv_files(target_files, auto_open=True)
+    report, output_file = analyze_csv_files(
+        target_files, processed_dir=processed_dir, auto_open=True
+    )
 
     if not report.empty:
         print("--- Statistical Analysis Report ---")

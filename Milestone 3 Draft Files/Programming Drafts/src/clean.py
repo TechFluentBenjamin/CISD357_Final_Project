@@ -123,7 +123,7 @@ def calculate_inflationary_salary(file_path, output_dir):
         # Create new column, initialized as empty
         df["salary_2026"] = pd.NA
 
-# Let's change this? Maybe? Read from a spreadsheet? Or a config file? I don't know. This is a bit of a hack, but it works for now.
+        # Let's change this? Maybe? Read from a spreadsheet? Or a config file? I don't know. This is a bit of a hack, but it works for now.
         def get_multiplier(year):
             if 1980 <= year <= 1989:
                 return 3.14
@@ -224,8 +224,6 @@ if __name__ == "__main__":
     script_dir = os.path.dirname(os.path.abspath(__file__))
     project_root = os.path.dirname(script_dir)
 
-    raw_dir = os.path.join(project_root, "data", "raw")
-    processed_dir = os.path.join(project_root, "data", "processed")
     raw_dir = os.path.join("data", "raw")
     processed_dir = os.path.join("data", "processed")
     os.makedirs(processed_dir, exist_ok=True)
