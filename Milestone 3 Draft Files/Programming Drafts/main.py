@@ -3,18 +3,10 @@
 # CISP 357 - Introduction to Data Science
 # Automatically runs all scripts in the corect order from /src
 
-from ast import main
 import os
 import platform
 import subprocess
 import sys
-
-
-def handle_readme():
-    print(
-        "\nThis script automatically runs all the necessary scripts in the correct order."
-        "\n TBD..."
-    )
 
 
 def handle_download():
@@ -22,7 +14,7 @@ def handle_download():
         print("\n“download.py was not found.”")
     else:
         subprocess.run([sys.executable, "src/download.py"])
-        print("\n“Download complete. Please select the next option.”")
+        print("\n“Download successful.”")
 
 
 def handle_analyze():
@@ -30,7 +22,7 @@ def handle_analyze():
         print("\n“Analyze.py was not found.”")
     else:
         subprocess.run([sys.executable, "src/analyze.py"])
-        print("\n“Analysis complete. Please select the next option.”")
+        print("\n“Analysis succcessful.”")
 
 
 def handle_clean():
@@ -38,7 +30,7 @@ def handle_clean():
         print("\nError: clean.py was not found.")
     else:
         subprocess.run([sys.executable, "src/clean.py"])
-        print("\n“Successfully cleaned the files. Please select the next option.”")
+        print("\n“Successfully cleaned the files.”")
 
 
 def handle_summary():
@@ -46,9 +38,7 @@ def handle_summary():
         print("\nError: summarystats.py was not found.")
     else:
         subprocess.run([sys.executable, "src/summarystats.py"])
-        print(
-            "\n“Successfully displayed the summary statistics. Please select the next option.”"
-        )
+        print("\n“Successfully displayed the summary statistics.”")
 
 
 def handle_group():
@@ -56,7 +46,7 @@ def handle_group():
         print("\n“Grouping.py was not found.“")
     else:
         subprocess.run([sys.executable, "/src/grouping.py"])
-        print("\n“Grouping complete. Please select the next option.”")
+        print("\n“Grouping complete.”")
 
 
 def handle_chart():
@@ -64,14 +54,13 @@ def handle_chart():
         print("\nError: chart.py was not found.")
     else:
         subprocess.run([sys.executable, "src/chart.py"])
-        print("\n“Successfully created the charts. Please select the next option.")
+        print("\n“Successfully created the charts.”")
 
 
 # Insert handling report here? To be deterned...
 
 
 if __name__ == "__main__":
-    handle_readme()
     handle_download()
     handle_analyze()
     handle_clean()
