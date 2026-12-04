@@ -123,16 +123,9 @@ def calculate_inflationary_salary(file_path, output_dir):
         # Create new column, initialized as empty
         df["salary_2026"] = pd.NA
 
-        # Use the inflation_rate.csv file to get the muliplier for each year.
-        #
-        # Instructions: Complete the following.
-        # 1. To update the the inflation rates, go to [insert government website name here]
-        # 2. Click on [insert information here]
-        # 3. From there, click on [insert infomration here]
-        # 4. Add more steps as needed. Press enter to add a new line
-        # For help on where to find inflation rate:
-        # contact the Sacramento City College Reference Librarian at (916) 558-2461
-        #
+
+# To change: This will read from /data/processed/inflation_rate.csv 
+# All data acquired from the federal reserve website. 
         def get_multiplier(year):
             if 1980 <= year <= 1989:
                 return 3.14
