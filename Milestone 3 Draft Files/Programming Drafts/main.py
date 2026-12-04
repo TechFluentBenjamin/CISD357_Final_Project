@@ -9,9 +9,10 @@ import platform
 import subprocess
 import sys
 
+
 def handle_readme():
     print(
-        "\nThis script automatically runs all the necessary scripts in the correct order." \
+        "\nThis script automatically runs all the necessary scripts in the correct order."
         "\n TBD..."
     )
 
@@ -64,6 +65,7 @@ def handle_chart():
     else:
         subprocess.run([sys.executable, "src/chart.py"])
         print("\n“Successfully created the charts. Please select the next option.")
+
 
 # Insert handling report here? To be deterned...
 

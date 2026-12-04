@@ -160,6 +160,7 @@ def salary_analysis(processed_dir):
     print("\nYearly Entry Counts:")
     print(year_counts_s.to_string())
 
+
 ## New Function: Player Longevity Analysis
 def longevity_analysis(processed_dir):
     print("\n--- PART 4: PLAYER LONGEVITY (SALARY DATA) ---")
