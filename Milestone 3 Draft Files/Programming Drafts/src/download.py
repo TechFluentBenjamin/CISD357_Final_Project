@@ -62,23 +62,35 @@ def safe_download(url, filename):
 
 
 if __name__ == "__main__":
-    # Move the processes down here
     tasks = {
         "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/refs/heads/main/moneyballdatabase/Batting.csv": "batting.csv",
         "https://raw.githubusercontent.com/cwhkami007/Lahmann-Baseball-Database-2025-2026-Salary-Updated-2024-/main/moneyballdatabase/Salaries.csv": "salary.csv",
         "https://raw.githubusercontent.com/SeanG347/LahmanBaseballDatabase/refs/heads/main/People.csv": "people.csv",
     }
+    data_dir = "data/raw"
+    os.makedirs(data_dir, exist_ok=True)
+
     all_downloads_successful = True
-    # Runs to confirm files are downloaded correctly
     for url, filename in tasks.items():
-        success = safe_download(url, filename)
+        filepath = os.path.join(data_dir, filename)
+        success = safe_download(url, filepath)
 
         if success:
-            # Are the contents valid? Checks for commas
-            if not verify_csv_content(filename):
+            if not verify_download(filepath) or not verify_csv_content(filepath):
                 all_downloads_successful = False
         else:
             all_downloads_successful = False
+
+    for url, filename in tasks.items():
+        filepath = os.path.join(data_dir, filename)
+        success = safe_download(url, filepath)
+
+        if success:
+            if not verify_csv_content(filepath):
+                all_downloads_successful = False
+        else:
+            all_downloads_successful = False   
+   
     # Final report
     print("\n" + "=" * 30)
     if all_downloads_successful:
@@ -88,3 +100,4 @@ if __name__ == "__main__":
         print("FAILURE: One or more files failed to download or verify correctly.")
         print("Please check your internet connection or the source URLs.")
     print("=" * 30)
+  

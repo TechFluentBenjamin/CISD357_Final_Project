@@ -28,9 +28,13 @@ def remove_incomplete_rows(df):
 
 
 def clean_csv_headers(
-    file_path, columns_to_drop=None, drop_if_column_blank=None, numeric_columns=None
+    file_path,
+    output_dir,
+    columns_to_drop=None,
+    drop_if_column_blank=None,
+    numeric_columns=None,
 ):
-    #    Converts headers to lowercase/underscores, removes specific columns, handles conditional row removal, and drops rows with missing values.
+    # Converts headers to lowercase/underscores, removes specific columns, handles conditional row removal, and drops rows with missing values.
     try:
         # Load the original CSV file into a pandas DataFrame
         df = pd.read_csv(file_path)
@@ -91,17 +95,18 @@ def clean_csv_headers(
     # Rows with NaN, removed!
     df = remove_incomplete_rows(df)
 
-    # New file name. NEVER work with an existing file
-    base_name, ext = os.path.splitext(file_path)
-    output_file_path = f"{base_name}_clean{ext}"
+    # Ensure output directory exists and save cleaned file there
+    os.makedirs(output_dir, exist_ok=True)
+    base_name, ext = os.path.splitext(os.path.basename(file_path))
+    output_file_path = os.path.join(output_dir, f"{base_name}_clean{ext}")
 
     # Saving
     df.to_csv(output_file_path, index=False)
     print(f"Success! Cleaned file saved as: '{output_file_path}'\n")
 
 
-def calculate_inflationary_salary(file_path):
-    # reads the clean salary file to perform calculations.
+def calculate_inflationary_salary(file_path, output_dir):
+    # Reads the clean salary file to perform calculations.
     try:
         # Load the cleaned file
         df = pd.read_csv(file_path)
@@ -118,6 +123,7 @@ def calculate_inflationary_salary(file_path):
         # Create new column, initialized as empty
         df["salary_2026"] = pd.NA
 
+# Let's change this? Maybe? Read from a spreadsheet? Or a config file? I don't know. This is a bit of a hack, but it works for now.
         def get_multiplier(year):
             if 1980 <= year <= 1989:
                 return 3.14
@@ -127,7 +133,7 @@ def calculate_inflationary_salary(file_path):
                 return 1.96
             elif 2010 <= year <= 2019:
                 return 1.55
-            elif 2020 <= year <= 2026:
+            elif 2020 <= year <= 2029:
                 return 1.30
             else:
                 return None
@@ -147,9 +153,10 @@ def calculate_inflationary_salary(file_path):
         # Drop the temporary multiplier column
         df = df.drop(columns=["multiplier"])
 
-        # Save as a final version
-        base_name, ext = os.path.splitext(file_path)
-        final_output_path = f"salary_adjusted{ext}"
+        # Save as a final version inside processed directory
+        os.makedirs(output_dir, exist_ok=True)
+        _, ext = os.path.splitext(file_path)
+        final_output_path = os.path.join(output_dir, f"salary_adjusted{ext}")
         df.to_csv(final_output_path, index=False)
         print(f"Success! Inflation-adjusted file saved as: '{final_output_path}'\n")
 
@@ -214,18 +221,27 @@ if __name__ == "__main__":
         },
     }
 
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(script_dir)
+
+    raw_dir = os.path.join(project_root, "data", "raw")
+    processed_dir = os.path.join(project_root, "data", "processed")
+    raw_dir = os.path.join("data", "raw")
+    processed_dir = os.path.join("data", "processed")
+    os.makedirs(processed_dir, exist_ok=True)
+
     print("Starting CSV sanitization and column removal...\n")
 
     all_files = ["people.csv", "salary.csv", "batting.csv"]
 
-    # Processing loop
-
     for file in all_files:
-        print(f"Processing '{file}'...")
+        input_path = os.path.join(raw_dir, file)
+        print(f"Processing '{input_path}'...")
         config = file_configs.get(file, {})
 
         clean_csv_headers(
-            file,
+            input_path,
+            output_dir=processed_dir,
             columns_to_drop=config.get("drop"),
             drop_if_column_blank=config.get("blank_check"),
             numeric_columns=config.get("numeric"),
@@ -233,15 +249,13 @@ if __name__ == "__main__":
 
     print("Starting inflation adjustments...\n")
 
-    # What's in salary clean? Let's look at it!
-    target_salary_file = "salary_clean.csv"
+    target_salary_file = os.path.join(processed_dir, "salary_clean.csv")
     if os.path.exists(target_salary_file):
-        calculate_inflationary_salary(target_salary_file)
+        calculate_inflationary_salary(target_salary_file, processed_dir)
+        os.remove(target_salary_file)
     else:
         print(
             f"Warning: Could not find '{target_salary_file}' to perform inflation math."
         )
-
-    os.remove("salary_clean.csv")
 
     print("All processes completed!")

@@ -1,16 +1,24 @@
-#Code originally written by Benjamin Hays. 
-#November 26, 2026
+# Code originally written by Benjamin Hays.
+# November 26, 2026
+# Added New function: longevity_analysis to analyze player longevity based on salary data.
 
-import pandas as pd
 import os
+import pandas as pd
 
 
-def verify_files():
+def get_processed_dir():
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(script_dir)
+    return os.path.join(project_root, "data", "processed")
+
+
+def verify_files(processed_dir):
     required_files = ["people_clean.csv", "batting_clean.csv", "salary_adjusted.csv"]
     try:
         for file in required_files:
-            if not os.path.exists(file):
-                raise FileNotFoundError(f"Missing required file: {file}")
+            filepath = os.path.join(processed_dir, file)
+            if not os.path.exists(filepath):
+                raise FileNotFoundError(f"Missing required file: {filepath}")
         print("All files verified successfully.\n")
         return True
     except FileNotFoundError as e:
@@ -18,10 +26,11 @@ def verify_files():
         return False
 
 
-def grouping_data():
+def grouping_data(processed_dir):
     print("--- PART 1: PEOPLE DATA ---")
 
-    df_people = pd.read_csv("people_clean.csv")
+    people_path = os.path.join(processed_dir, "people_clean.csv")
+    df_people = pd.read_csv(people_path)
 
     month_names = {
         1: "January",
@@ -67,10 +76,11 @@ def grouping_data():
         print(f"Percentage difference: {percentage_diff:.2f}%")
 
 
-def batting_data():
+def batting_data(processed_dir):
     print("\n--- PART 2: BATTING DATA ---")
 
-    df_batting = pd.read_csv("batting_clean.csv")
+    batting_path = os.path.join(processed_dir, "batting_clean.csv")
+    df_batting = pd.read_csv(batting_path)
     rbi = df_batting["rbi"]
 
     mean_rbi = rbi.mean()
@@ -107,10 +117,11 @@ def batting_data():
     print(year_counts.to_string())
 
 
-def salary_analysis():
+def salary_analysis(processed_dir):
     print("\n--- PART 3: SALARY DATA ---")
 
-    df_salary = pd.read_csv("salary_adjusted.csv")
+    salary_path = os.path.join(processed_dir, "salary_adjusted.csv")
+    df_salary = pd.read_csv(salary_path)
     salaries = df_salary["salary_2026"]
 
     mean_salary = salaries.mean()
@@ -149,11 +160,53 @@ def salary_analysis():
     print("\nYearly Entry Counts:")
     print(year_counts_s.to_string())
 
+## New Function: Player Longevity Analysis
+def longevity_analysis(processed_dir):
+    print("\n--- PART 4: PLAYER LONGEVITY (SALARY DATA) ---")
+
+    salary_path = os.path.join(processed_dir, "salary_adjusted.csv")
+    df_salary = pd.read_csv(salary_path)
+
+    required_cols = {"playerid", "yearid"}
+    if not required_cols.issubset(df_salary.columns):
+        print("Error: 'playerid' or 'yearid' column missing in salary_adjusted.csv.")
+        return
+
+    player_years = (
+        df_salary.dropna(subset=["playerid", "yearid"])
+        .groupby("playerid")["yearid"]
+        .agg(min_year="min", max_year="max", seasons_listed="nunique")
+    )
+
+    player_years["longevity_years"] = (
+        player_years["max_year"] - player_years["min_year"] + 1
+    )
+
+    bins = [float("-inf"), 1, 5, 10, float("inf")]
+    labels = [
+        "0 - 1 year",
+        "1 - 5 years",
+        "5 - 10 years",
+        "Greater than 10 years",
+    ]
+
+    longevity_groups = (
+        pd.cut(player_years["longevity_years"], bins=bins, labels=labels)
+        .value_counts()
+        .reindex(labels)
+    )
+
+    print("Player Longevity Counts:")
+    print(longevity_groups.to_string())
+    print(f"\nTotal unique players analyzed: {len(player_years):,}")
+
 
 if __name__ == "__main__":
-    if verify_files():
-        grouping_data()
-        batting_data()
-        salary_analysis()
+    processed_dir = get_processed_dir()
+    if verify_files(processed_dir):
+        grouping_data(processed_dir)
+        batting_data(processed_dir)
+        salary_analysis(processed_dir)
+        longevity_analysis(processed_dir)
     else:
         print("Script execution halted due to missing data.")
