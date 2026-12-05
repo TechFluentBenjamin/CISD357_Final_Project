@@ -419,7 +419,7 @@
 		<real>573.5</real>
 	</dict>
 	<key>mainDocumentEditor.scrollRect</key>
-	<string>{{0, 0}, {604, 290}}</string>
+	<string>{{-358, 892}, {1336, 369}}</string>
 	<key>mainDocumentEditor.selectedRanges</key>
 	<string>{0, 0}</string>
 	<key>mainDocumentEditor.textEditorState</key>
@@ -486,7 +486,7 @@
 	<key>supportingDocumentEditor.interCardSpacing</key>
 	<real>30</real>
 	<key>supportingDocumentEditor.scrollRect</key>
-	<string>{{-173, 61}, {966, 371}}</string>
+	<string>{{-358, 0}, {1336, 369}}</string>
 	<key>supportingDocumentEditor.selectedItemIDs</key>
 	<array/>
 	<key>supportingDocumentEditor.selectedItemUUIDs</key>

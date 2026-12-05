@@ -6,15 +6,15 @@
 \pard\pardeftab720\fi960\sl640\partightenfactor0
 
 \f0\fs32 \cf2 \expnd0\expndtw0\kerning0
-Auditing and data cleaning is important in the data analysis process. This takes the raw .CSV files that were downloaded using a script developed by Benjamin Hays from external websites, identifies the relevant missing or incorrectly formatted data, and programming a scripting pipeline to repair or remove the incorrect data. What was the missing data, and how was the missing data migrated? \
-Three .CSV files were downloaded and the columns needed for this analysis identified. The three .CSV files are batting.csv, people.csv, and salary.csv. batting.csv relevant columns are playerID, for the numeric information about individual players, yearID, showing the year the player paid, and the RBI. people.csv provide information about the player in PlayerID, their birth month in the birthMonth column, and the date of the final game they played in finalGame.\'a0 salary.csv provides information about the year, in yearID, the player in playerID, and the amount of salary in the year\'92s dollars in salary. \
+Auditing and data cleaning must be performed in the data analysis process. This takes the raw .CSV files that were downloaded using a script developed by Benjamin Hays from external websites, identifies the relevant missing or incorrectly formatted data, and develop a scripting pipeline to repair or remove the incorrect data. What was the missing data, and how was the missing data migrated? \
+Three .CSV files were downloaded and the columns needed identified. The three .CSV files are batting.csv, people.csv, and salary.csv. batting.csv relevant columns are playerID, for individual player indemnified as a player, yearID, showing the year the player paid, and the RBI. people.csv provide information about the player in PlayerID, their birth month in the birthMonth column, and the date of the final game they played in finalGame. salary.csv provides information about the year, in yearID, the player in playerID, and the amount of salary in the year\'92s dollars in salary. \
 An auditing script was developed by Tristen Garcia to identify errors in the raw data. After running the script, the following errors were identified:\
 \'a0\
 [Insert table 1 here]\
 \'a0\
-Once it\'92s identified that there are errors from the python script, then an analysis is performed on the script to identify the type of error - is the data missing or just mis-formatted? After modifying the script, the following information was discovered for each .CSV file.\
+Once errors are identified, then an analysis is performed on the script to identify the type of error - is the data missing or just mis-formatted? After modifying the script, the following information was discovered for each .CSV file.\
 \'a0\
 [Insert table 2 here]\
 \'a0\
-From there, a cleaning script was developed by Benjamin Hays. Because it\'92s unknown what the quality of data will appear in the future, it was decided to remove all rows with incomplete data (including the finalGame column, because for analysis only retired players are analyzed), normalize column names, convert whitespace to not a number (NaN), and drop unneeded rows. To normalize salary, the inflation rate was captured from the official United States Federal Reserve, placed in a spreadsheet, and then compounded to convert all salaries to the current year.\
+From there, a cleaning script was developed by Benjamin Hays. Because it\'92s unknown what the quality of data will appear in the future, the team decided to remove all rows with incomplete data (including the finalGame column, because for analysis only retired players are analyzed), normalize column names, convert whitespace to not a number (NaN), and drop unneeded rows. To normalize salary, the inflation rate was captured from the official United States Federal Reserve, placed in a spreadsheet, and then compounded to convert all salaries to the current year.\
 }

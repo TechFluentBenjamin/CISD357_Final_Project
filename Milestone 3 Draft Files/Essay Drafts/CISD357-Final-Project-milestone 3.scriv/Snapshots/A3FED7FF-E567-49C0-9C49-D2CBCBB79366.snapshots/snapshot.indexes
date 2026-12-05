@@ -61,4 +61,12 @@ Each team member was responsible for completing the tasks, but could seek assist
 [insert table 1 here]
 Each team member was responsible for completing the tasks, but could seek assistance based on the agreement established in Milestone 1. </Text>
     </Snapshot>
+    <Snapshot Date="2026-12-05 14:07:22 -0800">
+        <Title>Untitled Snapshot</Title>
+        <Text>Tristen Garcia and Benjamin Hays investigated Major League Baseball (“MLB”) historical statistics using Python to identify data correlations due to the economic impact of MLB on the United States economy. The project explored if the more money a player makes results in a greater number of Runs Batted In (“RBIs”, a method of scoring in Baseball), and if the birth month the player was born influences the number of RBIs they hit restricted to non-active players only.
+The target audience of this paper is the MLB team owners and potential players. MLB team owners should want to know if the more money they pay a player, the more likely they should result in a greater number of RBIs. A potential player may decide to become a baseball player, and what their expected RBI should be depending on the month they were born. 
+Secondary audience members of this paper include the general public, and unrelated sciences who are curious about correlation. Baseball is American’s pastime, and the general public may be interested in the trends such as average salary by decade, normalized, or the range and extremes of the player’s salary for each decade. 
+The findings were inconclusive. From an analysis perspective, it appears there is no connection between a player’s salary and their RBIs. However, the month the player was born in does appear to connect to the likelihood of hitting RBIs. Further information is discussed in Section 6, Domain Implications, Dataset Limitations, and Conclusion within this paper.
+</Text>
+    </Snapshot>
 </SnapshotIndexes>

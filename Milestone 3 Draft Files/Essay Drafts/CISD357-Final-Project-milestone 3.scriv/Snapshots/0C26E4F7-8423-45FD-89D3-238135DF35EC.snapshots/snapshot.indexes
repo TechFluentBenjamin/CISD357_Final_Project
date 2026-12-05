@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SnapshotIndexes Version="1.0" BinderUUID="0C26E4F7-8423-45FD-89D3-238135DF35EC">
-    <Snapshot Date="2026-11-21 16:42:24 -0800">
+    <Snapshot Date="2026-12-05 14:18:22 -0800">
         <Title>Untitled Snapshot</Title>
-        <Text>A second milestone is a wonderful opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data. The chart was typed by Benjamin Hays, with input from Tristen Garcia. 
-Additionally, an easy to follow menu interface, main.py, was developed and maintained by Benjamin Hays. 
+        <Text>Like all statistical analysis, there are implications, limitations, and a conclusion that can be drawn. These limitations must be communicated to the relevant stakeholders and decision makers so they can judge if the document information is considered valid or invalid for their needs. 
+There is no real-world value for stakeholders from this document that can be used without further refinement. Further analysis is needed to identify if there are other influences to the RBI and salary connection, which will strengthen the R2 value. Likewise, for the month to RBI analysis, the extreme RBIs need to be removed for each birth month.  One player, who may have been able to hit an extreme number of RBIs, may have skewed the analysis.
+Salary has also been skewed as well over the prior four decades. In the 1980’s, salary was evener, with the average salary being within the IQR range. By the 2020’s, the average salary is far below the IRQ range, with extreme outliers in the 2010’s and 2020’s. Clearly, baseball has become a “superstar league” where certain players make a lot of money, but most players make very little. 
+There are limits to the data analysis as well. The author of this section, Benjamin Hays, is not familiar with baseball because it’s not a sport that’s played in his country (Thailand) and he never seen a game in person. After analysis was performed, it was discovered that each league has its own rules, which could influence the outcome of the results. The league rule differences was not taken into account for this paper. The author assumed baseball is played similar to other American sports, where teams travel throughout the country, playing in other’s arenas. The author trusted his partner’s advice and input for the analysis and understanding of the sport, which may be incorrect. 
+Even though there is no value to this report for stakeholders directly, this report does provide some value to the general users at large. First, there is a correlation between RBIs and player’s salary, however, the current model is weak. The model must be refined. Second, there is a correlation between the RBIs a player hits and the month that was born. However, the extremes were not removed, resulting in one extreme player born in one month to skew the results. Additionally, there is an upward trend for the average player salary, however there are more extreme outliers, causing the averages to increase.
 </Text>
     </Snapshot>
     <Snapshot Date="2026-11-21 16:42:40 -0800">
@@ -16,6 +19,21 @@ Additionally, an easy to follow menu interface, main.py, was developed and maint
         <Title>Untitled Snapshot</Title>
         <Text>A second milestone is an opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data. The chart was typed by Benjamin Hays, with verbal input from Tristen Garcia. See table XXX below
 Additionally, an easy to follow menu interface, “main.py’, was developed and maintained by Benjamin Hays. 
+</Text>
+    </Snapshot>
+    <Snapshot Date="2026-12-05 14:17:48 -0800">
+        <Title>Untitled Snapshot</Title>
+        <Text>Like all statistical analysis, there are implications, limitations, and a conclusion that can be drawn. These limitations must be communicated to the relevant stakeholders and decision makers so they can judge if the document information is considered valid or invalid for their needs. 
+There is no real-world value for stakeholders from this document that can be used without further refinement. Further analysis is needed to identify if there are other influences to the RBI and salary connection, which will strengthen the R2 value. Likewise, for the month to RBI analysis, the extreme RBIs need to be removed for each birth month.  One player, who may have been able to hit an extreme number of RBIs, may have skewed the analysis.
+Salary has also been skewed as well over the prior four decades. In the 1980’s, salary was evener, with the average salary being within the IQR range. By the 2020’s, the average salary is far below the IRQ range, with extreme outliers in the 2010’s and 2020’s. Clearly, baseball has become a “superstar league” where certain players make a lot of money, but most players make very little. 
+There are limits to the data analysis as well. The author of this section, Benjamin Hays, is not familiar with baseball because it’s not a sport that’s played in his country (Thailand) and he never seen a game in person. After analysis was performed, it was discovered that each league has its own rules, which could influence the outcome of the results. The league rule differences was not taken into account for this paper. The author assumed baseball is played similar to other American sports, where teams travel throughout the country, playing in other’s arenas. The author trusted his partner’s advice and input for the analysis and understanding of the sport, which may be incorrect. 
+Even though there is no value to this report for stakeholders directly, this report does provide some value to the general users at large. First, there is a correlation between RBIs and player’s salary, however, the current model is weak. The model must be refined. Second, there is a correlation between the RBIs a player hits and the month that was born. However, the extremes were not removed, resulting in one extreme player born in one month to skew the results. Additionally, there is an upward trend for the average player salary, however there are more extreme outliers, causing the averages to increase.
+</Text>
+    </Snapshot>
+    <Snapshot Date="2026-11-21 16:42:24 -0800">
+        <Title>Untitled Snapshot</Title>
+        <Text>A second milestone is a wonderful opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data. The chart was typed by Benjamin Hays, with input from Tristen Garcia. 
+Additionally, an easy to follow menu interface, main.py, was developed and maintained by Benjamin Hays. 
 </Text>
     </Snapshot>
 </SnapshotIndexes>

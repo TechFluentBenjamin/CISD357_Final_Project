@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SearchIndexes Version="1.0">
     <Documents>
-        <Document ID="7432931F-6F39-463F-A4B7-A9C9C511BF7C">
-            <Title>Measures</Title>
+        <Document ID="D60898A2-F683-4FC4-81C7-1BE6B0C6ED9C">
+            <Title>Figure 1: Name here</Title>
+            <Text>Title: [Title name here]
+Target Research Question: [Research question here]
+Plot Type: [Plot type here]
+[insert figure]
+Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss distribution shape, skewness, spread, or notable outlier peaks observed in the chart.] </Text>
         </Document>
         <Document ID="E1163B1C-CF5E-4C4E-A2B6-B8B13DF883C8">
             <Title>Method</Title>
@@ -17,8 +22,6 @@ Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss dis
         </Document>
         <Document ID="B78095E0-C090-4643-B128-37E56514F286">
             <Title>Section 5: Exploratory Data Visualizations</Title>
-            <Text>Using the data, three graphs were developed to align with assignment requirements. Figure 1 is a scatter diagram showing salary to the player’s RBI, with the design developed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 2 is a bar chart showing the RBIs on the Y axis with the player’s birth months on the X axis. This was designed by Benjamin Hays in the program Tableau, and coded by Tristen Garcia. Figure 3 is the average yearly salary of all baseball players from 1984 to 2024, in 2026 dollars, to show trends and increases in the average salary. This was designed and coded by Tristen Garcia with verbal assistance by Benjamin Hays. Details about the graphs and their meaning can be found in the file “report.md”, written and coded by Benjamin Hays with verbal assistance and revision by Tristen Garcia, located within the Python code folder.
-</Text>
         </Document>
         <Document ID="56216B66-EF47-4A40-BD7D-84DA82D422E7">
             <Title>References</Title>
@@ -30,10 +33,12 @@ Hypothesis 3 (H3): The team believes there is a weak correlation between RBIs an
 </Text>
         </Document>
         <Document ID="0C26E4F7-8423-45FD-89D3-238135DF35EC">
-            <Title>Section 6: Progression &amp; Research Question Alignment</Title>
-            <Text>A second milestone is an opportunity to review if the research questions asked are aligned with the data. In other words, does the data exist to answer the questions, or would better questions be asked from the data? Per requirements, a table was expected to be completed. This was completed by Benjamin Hays, with verbal input from Tristen Garcia. See Table 6.1, below.
-Additionally, “main.py’ was developed and maintained by Benjamin Hays to provide interactions with the various scripts. Another script, “remove.py” was crudely developed by Benjamin Hays to remove any created files as part of the testing process, allowing the folder to quickly be “reset” to a default state. Additionally, Benjamin Hays formatted and standardized the tables within this document, but the content of the tables is the responsibility of the stated parties. Section 7, Challenges Encountered and Next Steps, was written by Benjamin Hays with input from Tristen Garcia.
-</Text>
+            <Title>Section 6: Domain Implications, Dataset Limitations, &amp; Conclusion:</Title>
+            <Text>Like all statistical analysis, there are implications, limitations, and a conclusion that can be drawn from the analysis performed. These limitations must be communicated to the relevant stakeholders and decision makers so they can judge if the document is considered valid for their needs. 
+There is no real-world value for stakeholders from this document that can be used without further refinement. Further analysis is needed to identify if there are other influences to the RBI and salary connection, which will strengthen the R2 value. Likewise, for the month to RBI analysis, the extreme RBIs need to be removed for each birth month.  One player, who may have been able to hit an extreme number of RBIs, may have skewed the data resulting in incorrect analysis.
+Salary has been skewed as well over the prior four decades, reflecting in the chart “2026 Average Salary by Decade”, designed and coded by Benjamin Hays, as discussed in more details in Section 4: Publication-Quality Data Visualization. In the 1980’s, salary was close to the center of the IQR. By the 2020’s, the average salary is far below the IQR, with extreme outliers in the 2010’s and 2020’s, as seen in the outliers. The average player salary can be found in the chart, “Average Player Salary by Year from 1985 to 2024”, as discussed in Section 4. Clearly, baseball has become a “superstar league”, where certain players make a lot of money, but most players make very little comparatively. 
+There are limits to the data analysis. The author of this section, Benjamin Hays, is not familiar with baseball because it’s not a sport that’s played in their country (Thailand) and they never seen a game in person. After analysis was performed, it was discovered that each league has its own rules, which could influence the outcome of the results. The league rule differences were not taken into consideration for this analysis. The author assumed baseball is played similar to other American sports, where teams travel throughout the country, playing in other’s arenas. The arena’s elevation may influence how far a ball is hit, or perhaps the arena’s design and climate. The author trusted his partner’s advice and input for the analysis and understanding of the sport, which may be incomplete and only a basic review of Wikipedia was performed on the rules and data. 
+Even though this report is valueless for stakeholders, this report does provide some value to the general users at large. First, there is a correlation between RBIs and player’s salary, however, the current model is weak and must be refined. Second, there is a correlation between the RBIs a player hits and the birth month. However, the extremes were not removed, resulting in one extreme player born in one month to skew the results. Additionally, there is an upward trend for the average player salary, however there are more extreme outliers, causing the averages to increase.</Text>
         </Document>
         <Document ID="53B66ED7-763F-4A3C-BF24-AC4BC6544911">
             <Title>CISP 357 - Milestone 2 Progress Report Template</Title>
@@ -392,14 +397,8 @@ docstrings.
 fully labeled figures with narratives.</Text>
         </Document>
         <Document ID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC">
-            <Title>Section 2: Raw Data Audit &amp; Quality Assessment </Title>
-            <Text>Before performing data wrangling, the team audited the raw data. The audit’s purpose is to identify the file name, the file size, the dimensions, and the quantity of duplicate rows. Once performed, a script was developed to detect data anomalies, which must be fixed before analysis can be performed.
-The first step in the raw analysis process is to download the CSV files to analyze locally. Benjamin Hays identified the CSV files on public accessible GitHub repositories and wrote a script to download the CSV files to the main directory using Python’s built in urllib and named this file “download.py”. 
-The next step is to analyze the downloaded files for size, dimensions, and encoding errors. The code for this was written by Tristen Garcia, and saved in a Python script called “analyze.py”. 
-This was encoded on Table 2.1 and Table 2.2 below by Tristen Garcia. 
-[insert table 2.1]
-[insert table 2.2]
-</Text>
+            <Title>Section 3: Quantitative Analysis &amp; Advanced </Title>
+            <Text>To be completed by Tristen Garcia</Text>
         </Document>
         <Document ID="66483712-2A86-4B6B-9DC2-F67407B00481">
             <Title>Results</Title>
@@ -440,11 +439,11 @@ Delete the “Author Note” and following text if you do not need it.</Notes>
             <Title>Milestone 2 Template</Title>
         </Document>
         <Document ID="A3FED7FF-E567-49C0-9C49-D2CBCBB79366">
-            <Title>Section 1: Team Identification and Project Metadata </Title>
-            <Text>Tristen Garcia and Benjamin Hays investigated MLB historical statistics using Python to identify data correlations due to the economic impact of MLB on the United States economy. Milestone tasks were agreed upon by each team member, as identified on Table 1:
-
-[insert table 1 here]
-Each team member was responsible for completing the tasks, but could seek assistance based on the agreement established in Milestone 1.
+            <Title>Section 1: Executive Summary &amp; Project Context</Title>
+            <Text>Tristen Garcia and Benjamin Hays investigated Major League Baseball (“MLB”)’s historical statistics using Python to identify data correlations. This investigation was performed because of the economic impact of MLB on the United States economy. The project explored if the more money a player makes results in a greater number of Runs Batted In (“RBIs”, a method of scoring in baseball), and if the birth month the player was born influences the number of RBIs - restricted to non-active players.
+The target audience of this paper is the MLB team owners and potential players. MLB team owners want to know if the more money they pay a player, the more likely they should result in a greater number of RBIs because they would be able to score more points. A potential player may decide to become a baseball player, and what their expected RBI should be depending on the month they were born. 
+Secondary audience members of this paper include the general public, and unrelated researchers who are curious about baseball statistics. Baseball is American’s pastime, and the general public may be interested in the trends such as average salary by decade, normalized, or the range and extremes of the player’s salary for each decade. 
+The findings were inconclusive. From an analysis perspective, it appears there is a connection between a player’s salary and their RBIs, and the player’s birth month influences the likelihood of a higher RBI score throughout their career. Further information is discussed in Section 5, Empirical Hypothesis Evaluation (H1 &amp; H2) in this paper.
 </Text>
         </Document>
         <Document ID="7B892434-189A-4928-98A7-22F738076961">
@@ -545,16 +544,12 @@ Total Base Score
 </Text>
         </Document>
         <Document ID="230D4C0A-4139-46B5-9F1C-5384BD0F03A7">
-            <Title>Section 4: Descriptive Analytics &amp; Summary Metrics</Title>
-            <Text>One the data was cleaned; code was written to analyze the data. Basic data analysis was performed to confirm the research questions could be answered with the data acquired, and for data to be grouped allowing the analysis process to be developed as restrictions are known. 
-Statistics were generated on the cleaned .CSV file for the attributes, counts, mean, median, standard deviation, min/max, and the first and third quartile of the .CSV file, as relevant. This was performed by using a script developed by Benjamin Hays, called “summarystats.py”, with Table 4.1 completed by Benjamin Hays. The file was saved in a CSV file called “analysis_summary.csv”. 
-
-[insert table 4.1 here]
-
-The next step is to group the data. This grouping was performed to categorize the data and to identify cutoffs or incomplete data to help plan how analysts should proceed. This data grouping script was developed by Benjamin Hays called “grouping.py”, and Table 4.2 completed by Benjamin Hays.
-
-[insert table 4.2 here]
-
+            <Title>Section 5: Empirical Hypothesis Evaluation (H1 &amp; H2)</Title>
+            <Text>The first research question explored the connection between the players’ salary to the RBI for 2024. The team believes there is a strong correlation between the number of RBIs batted in 2024 to the salary a player is paid. The logic behind this is sound - the more points a baseball player scores, the more in demand they would be, and therefore the more salary they would make. 
+From the analysis performed in sections 3 and 4, discussed earlier in this paper, the hypothesis is aligned with the facts. The p value is less then 0.001, showing there is a connection between a player’s RBI and their salary. However, predictability is important in statistics, and the R2 value is 0.038, showing there is evidence, but it’s weak based on the model’s design.
+Because of the p value and the R2 value, the conclusion is that the hypothesis is partially supported. There may be other factors, such as home runs, opposing players ability to catch balls, or the temperature because baseball is played outdoors, affecting the conclusion drawn from the data. Additionally, there were extreme outliers in the data, for example the highest paid player had zero RBIs, therefore the baseball team valued another trait in the player or perhaps paid the salary based on historical data and expectations. 
+ 
+[H2 to be answered by Tristen Garcia]
 </Text>
         </Document>
         <Document ID="C204EF16-57ED-4B83-A3D9-5EFC9B7FB0BD">
@@ -565,17 +560,29 @@ The next step is to group the data. This grouping was performed to categorize th
             <Title>Main Content</Title>
         </Document>
         <Document ID="C8EE119C-C799-4034-A07A-51D018D31E02">
-            <Title>Section 3: Data Cleaning Pipeline &amp; Transformation Logic</Title>
-            <Text>Data cleaning is the next step in the data wrangling process. A data cleaning pipeline process was designed and implemented to remove information not required for analysis, to remove duplicate columns, to change the column headers to align with data analysis standards, and to confirm the format of the information within the .CSV files. The data cleaning pipeline was developed by Benjamin Hays, and the program, “clean.py”, was written and developed by Benjamin Hays based off the Lab 12 assignment in this class. See Table 3.1 for detailed information. 
-
-[Insert Table 3.1 here]
-</Text>
+            <Title>Section 4: Publication-Quality Data Visualizations</Title>
+            <Text>To be completed by Tristen Garcia</Text>
         </Document>
         <Document ID="4B5A1841-950D-4D18-B386-A4F014B039A6">
             <Title>Raw Dataset Overview</Title>
         </Document>
         <Document ID="C179F1A2-723D-4814-94F9-405DF9868E62">
             <Title>Ideas</Title>
+        </Document>
+        <Document ID="4B72E190-5B03-434C-9E70-42930F90D16D">
+            <Title>Section 2: Data Audit &amp; Final Cleaning Methodology</Title>
+            <Text>Auditing and data cleaning must be performed in the data analysis process. This takes the raw .CSV files that were downloaded using a script developed by Benjamin Hays from external websites, identifies the relevant missing or incorrectly formatted data, and develop a scripting pipeline to repair or remove the incorrect data. What was the missing data, and how was the missing data migrated? 
+Three .CSV files were downloaded and the columns needed identified. The three .CSV files are batting.csv, people.csv, and salary.csv. batting.csv relevant columns are playerID, for individual player indemnified as a player, yearID, showing the year the player paid, and the RBI. people.csv provide information about the player in PlayerID, their birth month in the birthMonth column, and the date of the final game they played in finalGame. salary.csv provides information about the year, in yearID, the player in playerID, and the amount of salary in the year’s dollars in salary. 
+An auditing script was developed by Tristen Garcia to identify errors in the raw data. After running the script, the following errors were identified:
+ 
+[Insert table 1 here]
+ 
+Once errors are identified, then an analysis is performed on the script to identify the type of error - is the data missing or just mis-formatted? After modifying the script, the following information was discovered for each .CSV file.
+ 
+[Insert table 2 here]
+ 
+From there, a cleaning script was developed by Benjamin Hays. Because it’s unknown what the quality of data will appear in the future, the team decided to remove all rows with incomplete data (including the finalGame column, because for analysis only retired players are analyzed), normalize column names, convert whitespace to not a number (NaN), and drop unneeded rows. To normalize salary, the inflation rate was captured from the official United States Federal Reserve, placed in a spreadsheet, and then compounded to convert all salaries to the current year.
+</Text>
         </Document>
         <Document ID="2A0A0D79-256A-4DC9-ABAD-32848213F6C8">
             <Title>Procedure</Title>
@@ -589,6 +596,87 @@ The next step is to group the data. This grouping was performed to categorize th
         </Document>
         <Document ID="48A5DCAC-11AA-434A-8DE1-F5C293BE283A">
             <Title>Notes</Title>
+        </Document>
+        <Document ID="651C9D6F-E11A-42C8-B1D3-1672406E01C7">
+            <Title>Milestone 3 requirements</Title>
+            <Text>Weight: 75% of Term Project Grade Submission Format: A single .zip archive uploaded to Canvas OR a link to an accessible GitHub repository submitted on Canvas. (One submission per team. Team rosters remain permanently locked.) Due Date: 17-Dec 11:59 PM
+1. Overview &amp; Objectives
+Milestone 3 is the culmination of your term project in CISP 357. Combining advanced quantitative analysis, data visualization, empirical hypothesis testing, and written technical documentation into a single final package, this deliverable demonstrates your end-to-end data science workflow.
+Key Objectives
+	•	Advanced Data Analysis: Execute multi-variable group aggregations, trend computations, or specialized analytical routines using pandas and numpy.
+	•	Publication-Quality Visualizations: Generate polished, annotated figures with matplotlib that directly address your Research Questions (RQ1, RQ2).
+	•	Empirical Hypothesis Evaluation: Formally evaluate Hypothesis 1 and Hypothesis 2 using empirical evidence from your processed data.
+	•	Professional Communication: Deliver a complete written technical report explaining your methodology, findings, and domain insights.
+	•	Reproducible Codebase: Provide a clean, PEP-8 compliant Python codebase (.py scripts) with an automated main.py execution pipeline.
+
+2. Combined Package Deliverables
+Your team will submit a single final project package via Canvas—either as an uploaded .zip archive OR as a URL link pointing to an accessible GitHub repository.
+Everything required for the project final submission must be contained directly within this .zip file or GitHub repository:
+1. Final Written Technical Report (File or Link)
+Your comprehensive written report (6–10 pages) must be included inside your package in one of two ways:
+	•	As a Document File: A PDF (final_report.pdf) or Microsoft Word file (final_report.docx) placed in the root directory or /docs folder.
+	•	As a Google Doc Link: An active, accessible Google Doc URL listed prominently at the top of your README.md file.
+Required Report Sections:
+	•	Section 1: Executive Summary &amp; Project Context: Project background, business/civic relevance, target audience, and overview of final results.
+	•	Section 2: Data Audit &amp; Final Cleaning Methodology: Summary of raw data issues identified in Milestone 2 and the programmatic Python transformations used to resolve them.
+	•	Section 3: Quantitative Analysis &amp; Advanced Methods: In-depth explanation of analytical techniques applied to answer RQ1 and RQ2, supported by formatted summary data tables.
+	•	Section 4: Publication-Quality Data Visualizations: At least four (4) distinct matplotlib figures (e.g., multi-panel subplots, annotated trend lines, grouped bar charts, heatmap matrices), complete with titles, labeled axes with units, legends, annotations, and narrative interpretations.
+	•	Section 5: Empirical Hypothesis Evaluation (H1 &amp; H2): Formal evaluation of H1 and H2 using empirical evidence, classifying each outcome as Supported, Partially Supported, or Contradicted by Data.
+	•	Section 6: Domain Implications, Dataset Limitations, &amp; Conclusion: Discussion of real-world value for stakeholders, honest assessment of dataset limitations/biases, and overall project conclusions.
+2. Python Source Code &amp; Data Package
+	•	Modular Python Scripts (.py): Clean, PEP-8 compliant scripts covering data loading, cleaning logic, analytical computations, and figure generation.
+	•	Data Directories: data/raw/ containing original untouched raw data and data/processed/ containing final cleaned dataset(s).
+	•	Output Figures: High-resolution exported image files (.png) saved by code in an output/ directory.
+	•	Automated Entry Point (main.py): A master Python script that executes the complete pipeline end-to-end when executed (python main.py).
+
+3. Suggested Project Directory Layout
+The directory layout below is recommended as a standard best-practice layout for your .zip archive or GitHub repository:
+project_final_submission/
+├── README.md           # Instructions, project summary, &amp; Google Doc link (if used)
+├── final_report.pdf    # Final Technical Written Report (or final_report.docx)
+├── main.py             # Master entry-point script executing full pipeline
+├── data/
+│   ├── raw/            # Untouched original raw dataset(s)
+│   └── processed/      # Cleaned &amp; transformed dataset output(s)
+├── output/             # High-resolution exported figure files (.png)
+└── src/                # Modular Python scripts (.py)
+    ├── data_cleaning.py
+    ├── analysis.py
+    └── visualization.py
+
+4. Technical Standards &amp; Potentially Useful Libraries
+Potentially Useful Python Libraries
+	•	pandas: Advanced indexing, multi-level group aggregations (.groupby()), merging/joining datasets, pivoting, and cross-tabulation (pd.crosstab).
+	•	numpy: Fast array computations, mathematical operations, numerical slicing, and percentile calculations.
+	•	matplotlib: Figure creation (plt.subplots), custom color palettes, grid layouts, text annotations (ax.annotate), and figure exports (savefig).
+	•	Standard Library Modules: Built-in modules such as csv, json, math, statistics, re, os, and pathlib.
+Code Quality &amp; Execution Guidelines
+	•	Python Script Structure: All submitted code must be structured as standard, clean Python scripts (.py).
+	•	PEP-8 Compliance: Follow standard Python naming conventions (snake_case), maintain consistent 4-space indentation, include docstrings for custom functions, and keep functions focused on single responsibilities.
+	•	Automated Main Execution (main.py): Running python main.py should execute the full end-to-end pipeline without manual intervention.
+
+5. Milestone 3 Final Submission Rubric (100 Points Total)
+Evaluation Criteria
+Technical &amp; Analytical Requirements
+Points
+Advanced Quantitative Analysis
+Rigorous execution of multi-variable aggregations, cross-tabulations, or mathematical routines directly targeting RQs.
+25 pts
+Publication-Quality Visualizations
+At least 4 polished, fully styled matplotlib figures (multi-panel plots, custom colors, annotations, explicit labels) with deep narrative interpretations.
+25 pts
+Empirical Hypothesis Evaluation
+Thorough, evidence-backed evaluation of H1 and H2; clear classification (Supported / Contradicted) supported by tabular data and charts.
+20 pts
+Written Technical Report Quality
+Professional report layout (PDF/Doc/Word/Google Doc link), structured sections, precise technical writing, domain context, and limitations.
+15 pts
+Code Base, PEP-8 &amp; Package Structure
+Clean .zip or GitHub repo containing modular Python scripts (.py), raw/processed data, runnable main.py, and clear README.md.
+15 pts
+Total
+
+100 pts</Text>
         </Document>
         <Document ID="D3787E39-8556-4907-8040-34A5BE47A7BC">
             <Title>Participants</Title>
@@ -787,14 +875,6 @@ Sernag vo velar, arul re rintax ma su, la ux harle jince tharn morvit yiphras xu
         </Document>
         <Document ID="CA487327-DD46-438E-9848-F45259FA3271">
             <Title>Section 7. Challenges Encountered and Next Steps</Title>
-            <Text>This milestone was challenging, and both Tristen Garcia and Benjamin Hays pushed themselves to complete the assignment on time and within requirements. Both team members learned and grow as a result of this project. What did they learn, and what are the next steps for Milestone 3?
-Benjamin Hays is familiar with Python given his dual Masters degrees in Project Management and Information Technology Management. However, he took a 10 year long career break due to a family medical problem. Not only did his knowledge become rusty, but Python and the related tools, changed. This includes referencing the pandas and Matplotlibs website as refreshers, to discuss mathematical concepts in person with the Sacramento City College West Campus math tutor, and reviewing other’s code on GitHub. 
-Tristen Garcia is [insert information here]
-The authors realize the assignment is not complete, and further analysis must be done. As discussed prior, the p-value and R Square was not calculated for the second question. Changing the charting script so it calculates the p-value and R square would provide more statistical robustness to the analysis. Second, we expect to receive feedback from the professor, with directions on how to make the scripts more robust. This feedback will be incorporated in the third milestone report. 
-For coding and statistics, additional analysis can be performed. For the first question, there may be outliers in the data, which once removed will strengthen the original hypothesis. Another approach is to segment the data, for example, RBI to salary for all players may not be true, but RBI to players who play shortstop may be true. Potentially a LOESS curve may show a non-linear pattern.
-Likewise, the second question can be analyzed further. Like the first question, outliers can be removed, it is possible that one extremely good player was born in a month, resulting in all the players being born in that month being viewed as “good”. This can be fixed by taking the average RBI per month. Another example is to limit the playing years of the player; a player that played for one year may not be very good, so a minimum year cutoff should be identified. 
-For the charts, one potential solution is to use a box plot with whiskers showing averages and extremes. This chart displays the medium, the 25/75 percentile, the extremes on the line, and outliers as dots. This would quickly show the outliers, the percentile, and the medium to the reader.
-</Text>
         </Document>
         <Document ID="308E0111-D80D-4BD8-BA77-06C7114E25D5">
             <Title>Data Quality Anomalies Matrix</Title>
@@ -803,24 +883,18 @@ For the charts, one potential solution is to use a box plot with whiskers showin
         <Document ID="059ADCAD-9DB3-40F4-9685-9E4FC789D620">
             <Title>Title Page</Title>
             <Text>Quantified Analysis of Past Major League Baseball Data: An Exploration of Data in Python
-(Milestone 2)
  
 Tristen Garcia
 Benjamin Hays
 Sacramento City College
 CISD/CISP 357: Introduction to Data Science
 Dr. Marc Fisher 
-[Date TBD]
+December 14, 2026
 
 </Text>
         </Document>
-        <Document ID="D60898A2-F683-4FC4-81C7-1BE6B0C6ED9C">
-            <Title>Figure 1: Name here</Title>
-            <Text>Title: [Title name here]
-Target Research Question: [Research question here]
-Plot Type: [Plot type here]
-[insert figure]
-Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss distribution shape, skewness, spread, or notable outlier peaks observed in the chart.] </Text>
+        <Document ID="7432931F-6F39-463F-A4B7-A9C9C511BF7C">
+            <Title>Measures</Title>
         </Document>
     </Documents>
 </SearchIndexes>

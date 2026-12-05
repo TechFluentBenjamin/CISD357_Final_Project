@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SnapshotIndexes Version="1.0" BinderUUID="4B72E190-5B03-434C-9E70-42930F90D16D">
+    <Snapshot Date="2026-12-05 14:10:28 -0800">
+        <Title>Untitled Snapshot</Title>
+        <Text>Auditing and final cleaning is important in the data analysis process. This is taking the raw .CSV files that were downloaded using a script developed by Benjamin Hays, identifying the relevant missing information or incorrectly formatted information, and then developing a pipeline to repair or remove the missing information. What was the missing information, and how was the missing information migrated? 
+Three .CSV files were downloaded. These are the batting.csv, people.csv, and salary.csv. Batting’s relevant columns are playerID, for the numeric information about the player in playerID, yearID, showing the year the player paid, and the RBI. people.csv provide information about the player in PlayerID, their birth month is birthMonth, and the date of the final game, in finalGame.  salary.csv provides information about the year, in yearID, the player in playerID, and the amount of salary in the year’s dollars in salary. 
+An auditing script was developed by Tristen Garcia to identify errors in the raw data. After running the script, the following errors were identified:
+ 
+[Insert table 1 here]
+ 
+Once it’s identified that there are errors in the script, then an analysis must be performed on the script to identify where the errors are located - is it missing or mis-formatted? After changing the script, the following information was discovered for each .CSV file.
+ 
+[Insert table 2 here]
+ 
+From there, a cleaning script was developed. Because it’s unknown what the quality of data will appear in the future, it was decided to remove all rows with incomplete data, normalize column names, convert whitespace to not a number (NaN), and drop unneeded rows. To normalize salary the inflation rate was captured from the official United States Federal Reserve, placed in a spreadsheet, and then compounded to convert all salaries to the current year.
+</Text>
+    </Snapshot>
+</SnapshotIndexes>
