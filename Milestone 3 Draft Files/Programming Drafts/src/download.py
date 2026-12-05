@@ -99,4 +99,5 @@ if __name__ == "__main__":
     else:
         print("FAILURE: One or more files failed to download or verify correctly.")
         print("Please check your internet connection or the source URLs.")
+        input("\nPress Enter to continue...")
     print("=" * 30)

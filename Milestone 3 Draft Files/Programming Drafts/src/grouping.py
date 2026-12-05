@@ -2,10 +2,11 @@
 # November 26, 2026
 # Added New function: longevity_analysis to analyze player longevity based on salary data.
 # Added "input("\nPress Enter to continue...")" after all analyses in the main block to pause before exiting
-# so the viweer can read the script output before the terminal closes. 
+# so the viweer can read the script output before the terminal closes.
 
 import os
 import pandas as pd
+
 
 def get_processed_dir():
     script_dir = os.path.dirname(os.path.abspath(__file__))

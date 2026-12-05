@@ -4,11 +4,12 @@
 # Analayzes salary_adjusted.csv and batting_clean.csv, and places information in a .CSV file, "analysis_summary.csv"
 # Automatically opens the file
 # November 23, 2026
-# Removed automatic opening of the file. display information on the terminal instead.  
+# Removed automatic opening of the file. display information on the terminal instead.
+# Summary Stats code by Benjamin Hays
+# W0018940
+# Analyzes salary_adjusted.csv and batting_clean.csv for terminal display.
 
 import os
-import platform
-import subprocess
 import pandas as pd
 
 
@@ -18,8 +19,7 @@ def get_processed_dir():
     return os.path.join(project_root, "data", "processed")
 
 
-# Performs analysis on the two files
-def analyze_csv_files(file_list, processed_dir, auto_open=True):
+def analyze_csv_files(file_list, processed_dir):
     all_summaries = []
 
     for file_name in file_list:
@@ -31,7 +31,7 @@ def analyze_csv_files(file_list, processed_dir, auto_open=True):
         df = pd.read_csv(file_path)
         df.columns = df.columns.str.strip()
 
-        # Exclude yearID. Not case sensitive. YearID does not need to be analyzed.
+        # Exclude yearID (case-insensitive) since it does not need analysis
         cols_to_drop = [c for c in df.columns if c.lower() == "yearid"]
         if cols_to_drop:
             df = df.drop(columns=cols_to_drop)
@@ -42,11 +42,10 @@ def analyze_csv_files(file_list, processed_dir, auto_open=True):
         all_summaries.append(summary)
 
     if not all_summaries:
-        return pd.DataFrame(), None
+        return pd.DataFrame()
 
     final_report = pd.concat(all_summaries, axis=0)
 
-    # Change names of columns based on assignment requirements.
     final_report = final_report.rename(
         columns={
             "count": "Valid Count",
@@ -60,14 +59,14 @@ def analyze_csv_files(file_list, processed_dir, auto_open=True):
         }
     )
 
-    # Compute IQR while 75th and 25th Percentile are still numeric
-    final_report["IQR"] = (
-        final_report["75th Percentile"] - final_report["25th Percentile"]
-    )
+    # Calculate IQR while quartiles are still numeric
+    q25 = final_report["25th Percentile"]
+    q75 = final_report["75th Percentile"]
+    final_report["IQR"] = q75 - q25
 
     iqr_series = final_report.pop("IQR")
-    source_col_index = final_report.columns.get_loc("Source File")
-    final_report.insert(source_col_index, "IQR", iqr_series)
+    source_idx = final_report.columns.get_loc("Source File")
+    final_report.insert(source_idx, "IQR", iqr_series)
 
     final_report["Valid Count"] = final_report["Valid Count"].astype(int)
     float_cols = [
@@ -80,7 +79,6 @@ def analyze_csv_files(file_list, processed_dir, auto_open=True):
         "Max",
         "Std Deviation",
     ]
-
     final_report[float_cols] = final_report[float_cols].astype(object)
 
     def format_row(row):
@@ -88,19 +86,15 @@ def analyze_csv_files(file_list, processed_dir, auto_open=True):
         for col in float_cols:
             if col in row and pd.notnull(row[col]):
                 val = float(row[col])
-                row[col] = f"${val:,.2f}" if is_salary else f"{val:.2f}"
+                if is_salary:
+                    row[col] = f"${val:,.2f}"
+                else:
+                    row[col] = f"{val:.2f}"
         return row
 
     final_report = final_report.apply(format_row, axis=1)
     final_report = final_report.sort_values(by=["Source File", "Attribute Name"])
-
-    output_filename = os.path.join(processed_dir, "analysis_summary.csv")
-    final_report.to_csv(output_filename, index=True)
-
-    if auto_open:
-        open_file(output_filename)
-
-    return final_report, output_filename
+    return final_report
 
 
 def find_iqr_outliers(df, column):
@@ -112,10 +106,8 @@ def find_iqr_outliers(df, column):
     lower_bound = q1 - 1.5 * iqr
     upper_bound = q3 + 1.5 * iqr
 
-    outliers = df.loc[
-        (pd.to_numeric(df[column], errors="coerce") < lower_bound)
-        | (pd.to_numeric(df[column], errors="coerce") > upper_bound)
-    ]
+    num_col = pd.to_numeric(df[column], errors="coerce")
+    outliers = df.loc[(num_col < lower_bound) | (num_col > upper_bound)]
 
     return {
         "q1": q1,
@@ -128,37 +120,41 @@ def find_iqr_outliers(df, column):
     }
 
 
-# Let's automatically open the file as well.
-# I started coding for Linux. Gave up. I Don't know what default app opens it.
+def display_paged_report(report):
+    pd.set_option("display.max_columns", None)
+    pd.set_option("display.max_rows", None)
+    pd.set_option("display.width", 80)
+
+    page_1_cols = ["Valid Count", "Mean", "Std Deviation"]
+    print("\n--- Part 1: Count, Mean, and Std Deviation ---")
+    print(report[page_1_cols].to_string())
+    input("\nPress Enter to view min, percentiles, median, and max...")
+
+    page_2_cols = [
+        "Min",
+        "25th Percentile",
+        "Median",
+        "75th Percentile",
+        "Max",
+    ]
+    print("\n--- Part 2: Min, Quartiles, Median, and Max ---")
+    print(report[page_2_cols].to_string())
+    input("\nPress Enter to view IQR and Source File...")
+
+    page_3_cols = ["IQR", "Source File"]
+    print("\n--- Part 3: IQR and Source File ---")
+    print(report[page_3_cols].to_string())
+    input("\nPress Enter to continue...")
 
 
-#def open_file(filepath):
-#    system = platform.system()
-#    try:
-#        print(f"Attempting to open {filepath}...")
-#        if system == "Windows":
-##            subprocess.run(["notepad.exe", filepath])
-#        elif system == "Darwin":
-#            subprocess.run(["open", filepath])
-#    # elif system == "Linux":
-##    # I'm not fmailiar enough with Linux, and honestly I don't have time to figure out what app opens .CSV in Linux.
-#   except Exception as e:
-#        print(f"Could not open file automatically: {e}")
-
-
-# main
 if __name__ == "__main__":
     target_files = ["batting_clean.csv", "salary_adjusted.csv"]
     processed_dir = get_processed_dir()
-    print(f"Starting analysis from '{processed_dir}' (excluding yearID)...\n")
+    print(f"Starting analysis from '{processed_dir}' " "(excluding yearID)...\n")
 
-    report, output_file = analyze_csv_files(
-        target_files, processed_dir=processed_dir, auto_open=True
-    )
+    report = analyze_csv_files(target_files, processed_dir=processed_dir)
 
     if not report.empty:
-        print("--- Statistical Analysis Report ---")
-        print(report)
-        print(f"\nSummary saved to '{output_file}'")
+        display_paged_report(report)
     else:
         print("No data was processed.")

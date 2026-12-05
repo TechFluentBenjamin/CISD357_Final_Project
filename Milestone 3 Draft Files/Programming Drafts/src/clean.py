@@ -111,7 +111,7 @@ def calculate_inflationary_salary(
     inflation_csv_path=os.path.join("data", "processed", "inflation_rate.csv"),
     target_year=2026,
 ):
-   # Adjusts salaries in the given CSV file to account for inflation, based on a provided inflation rate CSV.
+    # Adjusts salaries in the given CSV file to account for inflation, based on a provided inflation rate CSV.
     try:
         df = pd.read_csv(file_path)
         inflation_df = pd.read_csv(inflation_csv_path)
@@ -119,9 +119,7 @@ def calculate_inflationary_salary(
         target_year_col = "yearid"
         target_salary_col = "salary"
 
-        inflation_df.columns = [
-            normalize_col_name(col) for col in inflation_df.columns
-        ]
+        inflation_df.columns = [normalize_col_name(col) for col in inflation_df.columns]
         rate_col = "multiplier" if "multiplier" in inflation_df.columns else "rate"
 
         inflation_df["year"] = pd.to_numeric(inflation_df["year"], errors="coerce")
@@ -167,10 +165,13 @@ def calculate_inflationary_salary(
         _, ext = os.path.splitext(file_path)
         final_output_path = os.path.join(output_dir, f"salary_adjusted{ext}")
         df.to_csv(final_output_path, index=False)
-        print(f"Success! Inflation-adjusted salary file saved as: '{final_output_path}'\n")
+        print(
+            f"Success! Inflation-adjusted salary file saved as: '{final_output_path}'\n"
+        )
 
     except FileNotFoundError as e:
         print(f"Error: Required file not found during salary calculation: {e}\n")
+
 
 if __name__ == "__main__":
     # Nested dictionary format! Allows easy editing on what to drop and not drop.
