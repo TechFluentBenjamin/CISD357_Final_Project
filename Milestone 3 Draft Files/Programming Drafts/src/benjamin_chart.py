@@ -35,7 +35,25 @@ def plot_box_plot(
     decade_order = sorted(df["decade"].unique(), key=lambda d: int(d[:-1]))
 
     fig, ax = plt.subplots(figsize=(10, 6))
-    sns.boxplot(data=df, x="decade", y="salary_2026", order=decade_order, ax=ax)
+    sns.boxplot(
+        data=df,
+        x="decade",
+        y="salary_2026",
+        order=decade_order,
+        color="#0000FF",
+        boxprops=dict(edgecolor="#000000", linewidth=1.2),
+        whiskerprops=dict(color="#000000", linewidth=1.2),
+        capprops=dict(color="#000000", linewidth=1.2),
+        medianprops=dict(color="#FF0000", linewidth=2),
+        flierprops=dict(
+            marker="o",
+            markerfacecolor="#0000FF",
+            markeredgecolor="#0000FF",
+            markersize=4,
+            alpha=0.75,
+        ),
+        ax=ax,
+    )
     medians = df.groupby("decade")["salary_2026"].median().reindex(decade_order)
 
     for idx, med in enumerate(medians):
@@ -45,8 +63,9 @@ def plot_box_plot(
             f"${med / 1e5:,.1f}K",
             ha="center",
             va="bottom",
-            fontsize=8.5,
-            fontweight="bold",
+            fontsize=6.5,
+            fontweight="normal",
+            color="white",
         )
 
     ax.set_title("2026 Average Salary by Decade")
