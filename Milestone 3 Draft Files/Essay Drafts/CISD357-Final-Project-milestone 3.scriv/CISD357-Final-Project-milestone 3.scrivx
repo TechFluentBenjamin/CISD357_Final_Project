@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ScrivenerProject Identifier="B2EFF715-B878-4294-9FEB-BAF60FB57E7D" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="MacBook-Pro" Author="" Modified="2026-12-05 15:37:07 -0800" ModID="6D066839-72D3-4958-BE8C-BBB53F7FCE5C">
+<ScrivenerProject Identifier="B2EFF715-B878-4294-9FEB-BAF60FB57E7D" Version="2.0" Creator="SCRMAC-3.5.2-17487" Device="MacBook-Pro" Author="" Modified="2026-12-05 15:49:16 -0800" ModID="24BE07E7-66BE-4384-9555-E032513D9368">
     <Binder>
         <BinderItem UUID="62FE5B5B-966F-42D3-8EEF-90B64069337C" Type="Text" Created="2026-11-04 16:11:16 -0800" Modified="2026-11-04 16:11:16 -0800">
             <Title>About</Title>
@@ -53,8 +53,8 @@
                         <TextSelection>1981,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
-                <BinderItem UUID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC" Type="Text" Created="2026-11-04 16:24:22 -0800" Modified="2026-12-05 13:31:41 -0800">
-                    <Title>Section 3: Quantitative Analysis &amp; Advanced </Title>
+                <BinderItem UUID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC" Type="Text" Created="2026-11-04 16:24:22 -0800" Modified="2026-12-05 15:48:00 -0800">
+                    <Title>Section 3: Quantitative Analysis &amp; Advanced  Methods</Title>
                     <MetaData>
                         <IncludeInCompile>Yes</IncludeInCompile>
                     </MetaData>
@@ -518,6 +518,22 @@
                         <TextSelection>0,0</TextSelection>
                     </TextSettings>
                 </BinderItem>
+                <BinderItem UUID="445DF1F2-A204-4A0F-8B94-335B9C3D4B75" Type="Text" Created="2026-12-05 15:47:23 -0800" Modified="2026-12-05 15:47:23 -0800">
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
+                <BinderItem UUID="3B582330-27B6-4919-9895-1FC9535565C5" Type="Text" Created="2026-12-05 15:49:02 -0800" Modified="2026-12-05 15:49:02 -0800">
+                    <MetaData>
+                        <IncludeInCompile>Yes</IncludeInCompile>
+                    </MetaData>
+                    <TextSettings>
+                        <TextSelection>0,0</TextSelection>
+                    </TextSettings>
+                </BinderItem>
             </Children>
         </BinderItem>
     </Binder>
@@ -597,7 +613,7 @@
     <ProjectTargets Notify="No">
         <DraftTarget Type="Words" CountIncludedOnly="Yes" CurrentCompileGroupOnly="Yes" Deadline="2011-07-07 04:27:17 -0700" IgnoreDeadline="Yes">0</DraftTarget>
         <SessionTarget Type="Words" CountDraftOnly="Yes" AllowNegatives="Yes" NextResetDate="2026-12-06 00:00:00 -0800" ResetType="Time" ResetTime="00:00" DeterminedFromDeadline="No" WritingDays="" CanWriteOnDeadlineDate="No">0</SessionTarget>
-        <PreviousSession Words="570" Characters="2220" Date="2026-12-05 00:27:58 -0800"/>
+        <PreviousSession Words="570" Characters="2220" Date="2026-12-05 15:47:19 -0800"/>
     </ProjectTargets>
     <RecentWritingHistory Date="2026-12-05 00:00:00 -0800">
         <DraftWordCount>570</DraftWordCount>
