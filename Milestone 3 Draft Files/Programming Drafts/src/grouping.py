@@ -1,6 +1,9 @@
 # Code originally written by Benjamin Hays.
 # November 26, 2026
 # Added New function: longevity_analysis to analyze player longevity based on salary data.
+# Added "input("\nPress Enter to continue...")" after all analyses in the main block to pause before exiting
+# so the viweer can read the script output before the terminal closes. 
+
 
 import os
 import pandas as pd
@@ -209,5 +212,6 @@ if __name__ == "__main__":
         batting_data(processed_dir)
         salary_analysis(processed_dir)
         longevity_analysis(processed_dir)
+        input("\nPress Enter to continue...")
     else:
         print("Script execution halted due to missing data.")
