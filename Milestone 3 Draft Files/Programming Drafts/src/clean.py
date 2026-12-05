@@ -266,3 +266,4 @@ if __name__ == "__main__":
         )
 
     print("All processes completed!")
+    input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
