@@ -105,66 +105,72 @@ def clean_csv_headers(
     print(f"Success! Cleaned file saved as: '{output_file_path}'\n")
 
 
-def calculate_inflationary_salary(file_path, output_dir):
-    # Reads the clean salary file to perform calculations.
+def calculate_inflationary_salary(
+    file_path,
+    output_dir,
+    inflation_csv_path=os.path.join("data", "processed", "inflation_rate.csv"),
+    target_year=2026,
+):
+   # Adjusts salaries in the given CSV file to account for inflation, based on a provided inflation rate CSV.
     try:
-        # Load the cleaned file
         df = pd.read_csv(file_path)
+        inflation_df = pd.read_csv(inflation_csv_path)
 
         target_year_col = "yearid"
         target_salary_col = "salary"
 
-        if target_year_col not in df.columns or target_salary_col not in df.columns:
-            print(
-                f"Error: Required columns ('{target_year_col}' or '{target_salary_col}') not found in {file_path}."
-            )
-            return
+        inflation_df.columns = [
+            normalize_col_name(col) for col in inflation_df.columns
+        ]
+        rate_col = "multiplier" if "multiplier" in inflation_df.columns else "rate"
 
-        # Create new column, initialized as empty
-        df["salary_2026"] = pd.NA
+        inflation_df["year"] = pd.to_numeric(inflation_df["year"], errors="coerce")
+        inflation_df[rate_col] = pd.to_numeric(inflation_df[rate_col], errors="coerce")
+        inflation_df = (
+            inflation_df.dropna(subset=["year", rate_col])
+            .sort_values("year")
+            .drop_duplicates(subset=["year"], keep="last")
+        )
+        inflation_df["year"] = inflation_df["year"].astype(int)
 
+        # Annual growth factor for each year
+        inflation_df["growth_factor"] = 1.0 + (inflation_df[rate_col] / 100.0)
+        rate_map = dict(zip(inflation_df["year"], inflation_df["growth_factor"]))
 
-# To change: This will read from /data/processed/inflation_rate.csv 
-# All data acquired from the federal reserve website. 
-        def get_multiplier(year):
-            if 1980 <= year <= 1989:
-                return 3.14
-            elif 1990 <= year <= 1999:
-                return 2.58
-            elif 2000 <= year <= 2009:
-                return 1.96
-            elif 2010 <= year <= 2019:
-                return 1.55
-            elif 2020 <= year <= 2029:
-                return 1.30
-            else:
+        def cumulative_factor(start_year):
+            if pd.isna(start_year):
                 return None
+            yr = int(start_year)
+            if yr > target_year:
+                return None
+            if yr == target_year:
+                return 1.0
 
-        print(f"Calculating inflation adjustments for {file_path}...")
+            # Compound price changes
+            factor = 1.0
+            for y in range(yr + 1, target_year + 1):
+                if y not in rate_map:
+                    return None
+                factor *= rate_map[y]
+            return factor
 
-        # Apply multiplier
-        df["multiplier"] = df[target_year_col].apply(get_multiplier)
+        df[target_year_col] = pd.to_numeric(df[target_year_col], errors="coerce")
+        df[target_salary_col] = pd.to_numeric(df[target_salary_col], errors="coerce")
 
-        # Perform the calculation. Round() to ensure no long trailing decimals from math operations
-        df["salary_2026"] = (df[target_salary_col] * df["multiplier"]).round(0)
+        cum_factors = df[target_year_col].apply(cumulative_factor)
+        adjusted = (df[target_salary_col] * cum_factors).round(0)
 
-        # uses integers in 64. I don't want zeros!
+        df["salary_2026"] = pd.to_numeric(adjusted, errors="coerce").astype("Int64")
         df[target_salary_col] = df[target_salary_col].astype("Int64")
-        df["salary_2026"] = df["salary_2026"].astype("Int64")
 
-        # Drop the temporary multiplier column
-        df = df.drop(columns=["multiplier"])
-
-        # Save as a final version inside processed directory
         os.makedirs(output_dir, exist_ok=True)
         _, ext = os.path.splitext(file_path)
         final_output_path = os.path.join(output_dir, f"salary_adjusted{ext}")
         df.to_csv(final_output_path, index=False)
-        print(f"Success! Inflation-adjusted file saved as: '{final_output_path}'\n")
+        print(f"Success! Inflation-adjusted salary file saved as: '{final_output_path}'\n")
 
-    except Exception as e:
-        print(f"An error occurred during salary calculation: {e}\n")
-
+    except FileNotFoundError as e:
+        print(f"Error: Required file not found during salary calculation: {e}\n")
 
 if __name__ == "__main__":
     # Nested dictionary format! Allows easy editing on what to drop and not drop.
