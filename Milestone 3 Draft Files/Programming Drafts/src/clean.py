@@ -264,6 +264,7 @@ if __name__ == "__main__":
         print(
             f"Warning: Could not find '{target_salary_file}' to perform inflation math."
         )
+        input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
     print("All processes completed!")
     input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
