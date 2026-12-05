@@ -4,7 +4,7 @@
 # Analayzes salary_adjusted.csv and batting_clean.csv, and places information in a .CSV file, "analysis_summary.csv"
 # Automatically opens the file
 # November 23, 2026
-# An edit test for github. 
+# Removed automatic opening of the file. display information on the terminal instead.  
 
 import os
 import platform
@@ -132,18 +132,18 @@ def find_iqr_outliers(df, column):
 # I started coding for Linux. Gave up. I Don't know what default app opens it.
 
 
-def open_file(filepath):
-    system = platform.system()
-    try:
-        print(f"Attempting to open {filepath}...")
-        if system == "Windows":
-            subprocess.run(["notepad.exe", filepath])
-        elif system == "Darwin":
-            subprocess.run(["open", filepath])
-    # elif system == "Linux":
-    # I'm not fmailiar enough with Linux, and honestly I don't have time to figure out what app opens .CSV in Linux.
-    except Exception as e:
-        print(f"Could not open file automatically: {e}")
+#def open_file(filepath):
+#    system = platform.system()
+#    try:
+#        print(f"Attempting to open {filepath}...")
+#        if system == "Windows":
+##            subprocess.run(["notepad.exe", filepath])
+#        elif system == "Darwin":
+#            subprocess.run(["open", filepath])
+#    # elif system == "Linux":
+##    # I'm not fmailiar enough with Linux, and honestly I don't have time to figure out what app opens .CSV in Linux.
+#   except Exception as e:
+#        print(f"Could not open file automatically: {e}")
 
 
 # main
