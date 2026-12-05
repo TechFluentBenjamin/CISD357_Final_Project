@@ -10,7 +10,7 @@
 		</array>
 	</dict>
 	<key>CompileFolder</key>
-	<string>/Users/benjaminhays/Documents/School/Fall 2026/CISD 357 - Introduction to Programming/Final Project/Milestone 2 Draft Files/Essay Drafts</string>
+	<string>/Users/benjaminhays/Documents/School/Fall 2026/CISD 357 - Introduction to Programming/Final Project/Milestone 3 Draft Files/Essay Drafts/Draft files/Main narrative</string>
 	<key>MainWindowShowsFormatBar</key>
 	<true/>
 	<key>NotesScaleFactor</key>
@@ -23,8 +23,8 @@
 	</array>
 	<key>binderSplitFrames</key>
 	<array>
-		<string>{{0, 0}, {175, 696}}</string>
-		<string>{{176, 0}, {983, 696}}</string>
+		<string>{{0, 0}, {175, 889}}</string>
+		<string>{{176, 0}, {1336, 889}}</string>
 	</array>
 	<key>binderState</key>
 	<array>
@@ -107,6 +107,11 @@
 			<key>Row</key>
 			<integer>-1</integer>
 		</dict>
+		<key>4B72E190-5B03-434C-9E70-42930F90D16D</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
 		<key>5075D4ED-BA3C-4CC2-8689-E26BA317CC2E</key>
 		<dict>
 			<key>Row</key>
@@ -133,6 +138,11 @@
 			<integer>-1</integer>
 		</dict>
 		<key>62FE5B5B-966F-42D3-8EEF-90B64069337C</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
+		<key>651C9D6F-E11A-42C8-B1D3-1672406E01C7</key>
 		<dict>
 			<key>Row</key>
 			<integer>-1</integer>
@@ -168,6 +178,11 @@
 			<integer>-1</integer>
 		</dict>
 		<key>94141BD9-EB10-4A9B-8718-6B4997D40BB8</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
+		<key>9A508B28-67F0-4E81-9E69-5B9F3E5F8E49</key>
 		<dict>
 			<key>Row</key>
 			<integer>-1</integer>
@@ -232,6 +247,11 @@
 			<key>Row</key>
 			<integer>-1</integer>
 		</dict>
+		<key>CA6E9B2B-E4C6-485D-9E38-A237D973BB09</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
 		<key>D3787E39-8556-4907-8040-34A5BE47A7BC</key>
 		<dict>
 			<key>Row</key>
@@ -243,6 +263,11 @@
 			<integer>-1</integer>
 		</dict>
 		<key>D9001E21-5F03-43CE-AAD4-16A29F011088</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
+		<key>DE221100-5681-4E55-B824-58B5350CC2C4</key>
 		<dict>
 			<key>Row</key>
 			<integer>-1</integer>
@@ -292,8 +317,8 @@
 	</data>
 	<key>editorSplitFrames</key>
 	<array>
-		<string>{{0, 0}, {983, 431}}</string>
-		<string>{{0, 432}, {983, 234}}</string>
+		<string>{{0, 0}, {1336, 429}}</string>
+		<string>{{0, 430}, {1336, 429}}</string>
 	</array>
 	<key>editorSplitType</key>
 	<integer>0</integer>
