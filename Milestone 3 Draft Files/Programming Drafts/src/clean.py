@@ -266,5 +266,4 @@ if __name__ == "__main__":
         )
         input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
-    print("All processes completed!")
-    input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
+    print("All cleaning processes completed!")

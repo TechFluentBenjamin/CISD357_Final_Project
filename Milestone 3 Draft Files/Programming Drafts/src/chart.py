@@ -3,6 +3,8 @@
 # Only change was running Black Formatter (option+shift+f) on entire code.
 # November 29, 2026
 
+# NULLED OUT SAVING AND DISPLAYING CHART IMAGES. ONLY PRINTING SUMMARY STATISTICS TO CONSOLE.
+
 """
 Baseball Data Visualization Project
 
@@ -110,9 +112,9 @@ def create_birthmonth_rbi_chart():
     plt.gca().set_axisbelow(True)
 
     plt.tight_layout()
-    savefig("birthmonth_rbi_chart.png")
-    plt.show()
-    plt.close()
+    #savefig("birthmonth_rbi_chart.png")
+    #plt.show()
+    #plt.close()
 
     print_basic_summary("Birth month RBI totals", rbi_totals)
 
@@ -279,8 +281,8 @@ def create_rbi_salary_scatter(
 
     savefig(output_file)
 
-    plt.show()
-    plt.close()
+   # plt.show()
+   # plt.close()
 
     print(f"Valid player records: {len(dataframe)}")
     print(f"R-squared: {r_squared:.7f}")
@@ -425,8 +427,8 @@ def create_average_salary_chart():
     plt.grid(True, alpha=0.2)
     plt.tight_layout()
     savefig("baseball_average_salary.png")
-    plt.show()
-    plt.close()
+   # plt.show()
+   # plt.close()
 
     print_basic_summary("Average salary (millions)", salary_millions)
 
