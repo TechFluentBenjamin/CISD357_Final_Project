@@ -23,8 +23,8 @@
 	</array>
 	<key>binderSplitFrames</key>
 	<array>
-		<string>{{0, 0}, {175, 889}}</string>
-		<string>{{176, 0}, {1336, 889}}</string>
+		<string>{{0, 0}, {175, 696}}</string>
+		<string>{{176, 0}, {983, 696}}</string>
 	</array>
 	<key>binderState</key>
 	<array>
@@ -83,6 +83,16 @@
 			<integer>-1</integer>
 		</dict>
 		<key>35AC03A1-BE45-4907-A7C5-11BA04CBCE51</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
+		<key>3B582330-27B6-4919-9895-1FC9535565C5</key>
+		<dict>
+			<key>Row</key>
+			<integer>-1</integer>
+		</dict>
+		<key>445DF1F2-A204-4A0F-8B94-335B9C3D4B75</key>
 		<dict>
 			<key>Row</key>
 			<integer>-1</integer>
@@ -317,8 +327,8 @@
 	</data>
 	<key>editorSplitFrames</key>
 	<array>
-		<string>{{0, 0}, {1336, 429}}</string>
-		<string>{{0, 430}, {1336, 429}}</string>
+		<string>{{0, 0}, {983, 429}}</string>
+		<string>{{0, 430}, {983, 236}}</string>
 	</array>
 	<key>editorSplitType</key>
 	<integer>0</integer>
@@ -419,7 +429,7 @@
 		<real>573.5</real>
 	</dict>
 	<key>mainDocumentEditor.scrollRect</key>
-	<string>{{-358, 892}, {1336, 369}}</string>
+	<string>{{-182, 926.5}, {983, 176}}</string>
 	<key>mainDocumentEditor.selectedRanges</key>
 	<string>{0, 0}</string>
 	<key>mainDocumentEditor.textEditorState</key>
@@ -486,7 +496,7 @@
 	<key>supportingDocumentEditor.interCardSpacing</key>
 	<real>30</real>
 	<key>supportingDocumentEditor.scrollRect</key>
-	<string>{{-358, 0}, {1336, 369}}</string>
+	<string>{{-182, 832}, {983, 369}}</string>
 	<key>supportingDocumentEditor.selectedItemIDs</key>
 	<array/>
 	<key>supportingDocumentEditor.selectedItemUUIDs</key>

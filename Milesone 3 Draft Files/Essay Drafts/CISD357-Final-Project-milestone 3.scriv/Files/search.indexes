@@ -1,13 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <SearchIndexes Version="1.0">
     <Documents>
-        <Document ID="D60898A2-F683-4FC4-81C7-1BE6B0C6ED9C">
-            <Title>Figure 1: Name here</Title>
-            <Text>Title: [Title name here]
-Target Research Question: [Research question here]
-Plot Type: [Plot type here]
-[insert figure]
-Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss distribution shape, skewness, spread, or notable outlier peaks observed in the chart.] </Text>
+        <Document ID="7432931F-6F39-463F-A4B7-A9C9C511BF7C">
+            <Title>Measures</Title>
         </Document>
         <Document ID="E1163B1C-CF5E-4C4E-A2B6-B8B13DF883C8">
             <Title>Method</Title>
@@ -397,7 +392,6 @@ docstrings.
 fully labeled figures with narratives.</Text>
         </Document>
         <Document ID="B06E5F14-5958-4D2C-811B-E94CC56D5EBC">
-            <Title>Section 3: Quantitative Analysis &amp; Advanced </Title>
             <Text>To be completed by Tristen Garcia</Text>
         </Document>
         <Document ID="66483712-2A86-4B6B-9DC2-F67407B00481">
@@ -876,6 +870,14 @@ Sernag vo velar, arul re rintax ma su, la ux harle jince tharn morvit yiphras xu
         <Document ID="CA487327-DD46-438E-9848-F45259FA3271">
             <Title>Section 7. Challenges Encountered and Next Steps</Title>
         </Document>
+        <Document ID="D60898A2-F683-4FC4-81C7-1BE6B0C6ED9C">
+            <Title>Figure 1: Name here</Title>
+            <Text>Title: [Title name here]
+Target Research Question: [Research question here]
+Plot Type: [Plot type here]
+[insert figure]
+Narrative Interpretation:  [Write 1–2 paragraphs interpreting the. Discuss distribution shape, skewness, spread, or notable outlier peaks observed in the chart.] </Text>
+        </Document>
         <Document ID="308E0111-D80D-4BD8-BA77-06C7114E25D5">
             <Title>Data Quality Anomalies Matrix</Title>
             <Text>[Inset the Quality Anomalies Matrix, identified here]</Text>
@@ -892,9 +894,6 @@ Dr. Marc Fisher
 December 14, 2026
 
 </Text>
-        </Document>
-        <Document ID="7432931F-6F39-463F-A4B7-A9C9C511BF7C">
-            <Title>Measures</Title>
         </Document>
     </Documents>
 </SearchIndexes>
