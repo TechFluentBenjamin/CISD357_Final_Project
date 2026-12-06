@@ -76,6 +76,7 @@ def grouping_data(processed_dir):
         )
         print(f"Difference between highest and lowest birth month: {difference:,}")
         print(f"Percentage difference: {percentage_diff:.2f}%")
+        input ("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
 
 def batting_data(processed_dir):
@@ -117,6 +118,7 @@ def batting_data(processed_dir):
 
     print("\nYearly Entry Counts:")
     print(year_counts.to_string())
+    input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
 
 def salary_analysis(processed_dir):
@@ -161,6 +163,7 @@ def salary_analysis(processed_dir):
 
     print("\nYearly Entry Counts:")
     print(year_counts_s.to_string())
+    input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
 
 ## New Function: Player Longevity Analysis
@@ -202,6 +205,7 @@ def longevity_analysis(processed_dir):
     print("Player Longevity Counts:")
     print(longevity_groups.to_string())
     print(f"\nTotal unique players analyzed: {len(player_years):,}")
+    input("\nPress Enter to continue...")  # Pause before exiting so the viewer can read the output
 
 
 if __name__ == "__main__":
@@ -211,6 +215,5 @@ if __name__ == "__main__":
         batting_data(processed_dir)
         salary_analysis(processed_dir)
         longevity_analysis(processed_dir)
-        input("\nPress Enter to continue...")
     else:
         print("Script execution halted due to missing data.")
